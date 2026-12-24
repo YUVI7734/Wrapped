@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Instagram Wrapped 2026 — Coded by Yuvraj Gupta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.2/jszip.min.js"></script>
+  <style>
+    :root {
+      --bg: #05050b;
+      --surface: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f8fafc;
+      --muted: rgba(248, 250, 252, 0.7);
+      --lime: #d4ff4f;
+      --pink: #ff2e93;
+      --violet: #7c3aed;
+      --cyan: #22d3ee;
+      --orange: #ff7a2f;
+      --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: var(--font-body);
+      overflow: hidden;
+    }
+
+    /* Animated Aurora Background */
+    .ambient { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.44; animation: drift 13s ease-in-out infinite alternate; }
+    .orb-1 { width: 360px; height: 360px; top: -100px; left: -90px; background: radial-gradient(circle, var(--pink), transparent 70%); }
+    .orb-2 { width: 400px; height: 400px; top: 18%; right: -130px; background: radial-gradient(circle, var(--violet), transparent 70%); animation-delay: -5s; }
+    .orb-3 { width: 340px; height: 340px; bottom: -110px; left: 20%; background: radial-gradient(circle, var(--cyan), transparent 70%); opacity: 0.28; animation-delay: -9s; }
+
+    @keyframes drift {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 36px) scale(1.12); }
+    }
+
+    .grain {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.045;
+      background-image: radial-gradient(#ffffff 0.7px, transparent 0.7px);
+      background-size: 16px 16px;
+    }
+
+    .app-shell { position: relative; z-index: 2; height: 100%; width: 100%; display: flex; flex-direction: column; }
+
+    .page {
+      display: none; flex: 1; overflow-y: auto;
+      padding: 22px 18px 20px;
+      justify-content: center; align-items: flex-start;
+      animation: pageIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .page.active { display: flex; }
+    #page-welcome.active { align-items: center; }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .container { width: 100%; max-width: 470px; display: flex; flex-direction: column; gap: 18px; padding-bottom: 14px; }
+
+    .stepper { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .step-dots { display: flex; gap: 6px; align-items: center; }
+    .step-dot { height: 6px; width: 18px; border-radius: 99px; background: rgba(255, 255, 255, 0.16); transition: all 0.3s ease; }
+    .step-dot.active { width: 34px; background: linear-gradient(90deg, var(--lime), var(--cyan)); }
+    .step-dot.done { background: rgba(212, 255, 79, 0.58); }
+
+    .back-pill {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 12.5px; font-weight: 700; padding: 7px 13px; border-radius: 999px;
+      cursor: pointer; backdrop-filter: blur(10px);
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(212, 255, 79, 0.11); border: 1px solid rgba(212, 255, 79, 0.34);
+      color: var(--lime); font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 11vw, 56px);
+      font-weight: 900; line-height: 0.96; letter-spacing: -0.035em;
+      background: linear-gradient(125deg, #ffffff 10%, #d4ff4f 52%, #ff6ec7 94%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(27px, 7.5vw, 35px);
+      font-weight: 900; line-height: 1.06; letter-spacing: -0.03em;
+    }
+
+    .lead { font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+    .glass {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px 20px;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+    }
+
+    .input-group { display: flex; flex-direction: column; gap: 9px; }
+    .input-label { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(248, 250, 252, 0.88); }
+
+    .text-input {
+      width: 100%; padding: 16px 18px; border-radius: 16px;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      background: rgba(0, 0, 0, 0.45); color: #ffffff;
+      font-family: var(--font-body); font-size: 16px; font-weight: 600;
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .text-input::placeholder { color: rgba(248, 250, 252, 0.38); }
+    .text-input:focus { border-color: var(--lime); box-shadow: 0 0 0 4px rgba(212, 255, 79, 0.14); }
+    .input-hint { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    .feature-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .feat-chip {
+      text-align: center; padding: 12px 8px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .feat-chip span { display: block; font-size: 19px; margin-bottom: 4px; }
+    .feat-chip small { font-size: 11px; font-weight: 700; color: rgba(248, 250, 252, 0.84); }
+
+    .btn-primary {
+      width: 100%; padding: 16px 20px; border: none; border-radius: 16px;
+      background: linear-gradient(115deg, #d4ff4f 0%, #5eead4 55%, #38bdf8 100%);
+      color: #06080f; font-family: var(--font-display); font-size: 16.5px; font-weight: 900;
+      letter-spacing: -0.01em; cursor: pointer;
+      box-shadow: 0 12px 30px rgba(212, 255, 79, 0.24);
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-primary:active:not(:disabled) { transform: scale(0.985); }
+    .btn-primary:disabled { opacity: 0.36; cursor: not-allowed; box-shadow: none; }
+
+    .btn-ghost {
+      width: 100%; padding: 13px 16px; border-radius: 15px;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05);
+      color: var(--text); font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Guide Cards */
+    .guide-list { display: flex; flex-direction: column; gap: 10px; }
+    .guide-card {
+      display: flex; gap: 13px; align-items: flex-start;
+      padding: 13px 15px; border-radius: 18px;
+      background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(12px);
+    }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 900; font-size: 13.5px;
+      background: linear-gradient(135deg, var(--pink), var(--violet)); color: #fff;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.36);
+    }
+    .guide-body h4 { font-family: var(--font-display); font-size: 15px; font-weight: 800; margin-bottom: 3px; }
+    .guide-body p { font-size: 12.6px; line-height: 1.5; color: var(--muted); }
+    .guide-body strong { color: #ffffff; }
+
+    .setting-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .s-badge {
+      font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+      background: rgba(212, 255, 79, 0.14); border: 1px solid rgba(212, 255, 79, 0.34); color: var(--lime);
+    }
+    .s-badge.pink { background: rgba(255, 46, 147, 0.16); border-color: rgba(255, 46, 147, 0.42); color: #ff94ca; }
+
+    .tip-banner {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px; border-radius: 15px;
+      background: rgba(34, 211, 238, 0.09); border: 1px solid rgba(34, 211, 238, 0.28);
+      font-size: 12.2px; color: #cffafe; line-height: 1.45;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+      border: 1.8px dashed rgba(255, 255, 255, 0.28); border-radius: 22px;
+      padding: 26px 18px; text-align: center; cursor: pointer; transition: all 0.22s ease;
+    }
+    .dropzone:hover, .dropzone.drag { border-color: var(--lime); background: rgba(212, 255, 79, 0.07); }
+    .dz-ring {
+      width: 58px; height: 58px; margin: 0 auto 10px; border-radius: 17px;
+      display: flex; align-items: center; justify-content: center; font-size: 26px;
+      background: linear-gradient(135deg, rgba(255, 46, 147, 0.3), rgba(124, 58, 237, 0.34));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .dz-title { font-family: var(--font-display); font-size: 17.5px; font-weight: 800; margin-bottom: 4px; }
+    .dz-desc { font-size: 12.6px; color: var(--muted); line-height: 1.48; }
+
+    .file-list { display: flex; flex-direction: column; gap: 8px; }
+    .file-chip {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.075); border: 1px solid rgba(255, 255, 255, 0.13); font-size: 13px;
+    }
+    .file-chip-info { min-width: 0; flex: 1; }
+    .file-chip-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-chip-size { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .file-remove {
+      width: 28px; height: 28px; border-radius: 9px; border: none;
+      background: rgba(255, 255, 255, 0.11); color: #fff; font-weight: 800; cursor: pointer; flex-shrink: 0;
+    }
+
+    .range-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 14px; border-radius: 15px; background: var(--surface); border: 1px solid var(--border);
+      font-size: 13px; font-weight: 700;
+    }
+    .seg { display: inline-flex; background: rgba(0, 0, 0, 0.48); border-radius: 999px; padding: 3px; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .seg button { border: none; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+    .seg button.active { background: #ffffff; color: #09090b; }
+
+    .progress-box {
+      display: none; flex-direction: column; gap: 9px; padding: 15px; border-radius: 18px;
+      background: rgba(9, 13, 24, 0.84); border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .progress-box.show { display: flex; }
+    .progress-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800; }
+    .progress-track { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--pink), var(--orange), var(--lime)); transition: width 0.2s ease; }
+    .progress-log { font-size: 11.8px; color: var(--muted); word-break: break-word; }
+
+    .error-msg {
+      display: none; padding: 12px 14px; border-radius: 14px;
+      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.42);
+      color: #fecaca; font-size: 12.8px; line-height: 1.45;
+    }
+    .error-msg.show { display: block; }
+
+    .site-watermark {
+      position: relative; z-index: 5; text-align: center;
+      padding: 11px 14px 14px; font-size: 12.5px; font-weight: 700;
+      letter-spacing: 0.02em; color: rgba(248, 250, 252, 0.74);
+      background: linear-gradient(to top, rgba(5, 5, 11, 0.92), transparent); flex-shrink: 0;
+    }
+    .site-watermark span {
+      background: linear-gradient(90deg, #ffffff, #d4ff4f);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800;
+    }
+
+    /* ---------- WRAPPED STORY DECK ---------- */
+    #deck-screen {
+      position: fixed; inset: 0; z-index: 25; display: none;
+      flex-direction: column; align-items: center; justify-content: center; background: #040408;
+    }
+    #deck-screen.show { display: flex; }
+
+    .story-shell {
+      position: relative; width: 100%; flex: 1; max-width: 455px;
+      overflow: hidden; background: #09090b; display: flex; flex-direction: column;
+    }
+    @media (min-width: 520px) {
+      #deck-screen { padding: 14px 0 6px; }
+      .story-shell {
+        flex: none; height: min(89vh, 820px); border-radius: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 34px 110px rgba(0, 0, 0, 0.85);
+      }
+    }
+
+    .story-bars { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; gap: 3.5px; z-index: 30; }
+    .story-bar { flex: 1; height: 3.5px; border-radius: 99px; background: rgba(255, 255, 255, 0.24); overflow: hidden; }
+    .story-bar-fill { height: 100%; width: 0%; background: #ffffff; border-radius: 99px; transition: width 0.25s ease; }
+    .story-bar.done .story-bar-fill, .story-bar.active .story-bar-fill { width: 100%; }
+
+    .story-topbar { position: absolute; top: 22px; left: 14px; right: 14px; display: flex; align-items: center; justify-content: space-between; z-index: 30; gap: 8px; }
+    .story-counter { font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; padding: 6px 11px; border-radius: 999px; background: rgba(0, 0, 0, 0.42); backdrop-filter: blur(10px); }
+    .story-actions-top { display: flex; align-items: center; gap: 6px; }
+    .icon-btn { border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(0, 0, 0, 0.42); backdrop-filter: blur(10px); color: #fff; border-radius: 999px; font-size: 11.5px; font-weight: 800; padding: 6px 11px; cursor: pointer; }
+
+    .slide-stage { position: relative; flex: 1; width: 100%; height: 100%; overflow: hidden; }
+    .slide {
+      position: absolute; inset: 0; padding: 66px 20px 88px; overflow-y: auto;
+      display: flex; flex-direction: column; justify-content: center; gap: 12px;
+      opacity: 0; pointer-events: none; transform: scale(0.97) translateX(20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      background-size: cover; background-position: center;
+    }
+    .slide.active { opacity: 1; pointer-events: auto; transform: scale(1) translateX(0); }
+
+    /* User Photo Backdrop Layer inside Slides */
+    .slide-photo-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-size: cover; background-position: center;
+      filter: blur(4px) saturate(1.15); transform: scale(1.06);
+      opacity: 0.42; pointer-events: none;
+    }
+    .slide-photo-scrim {
+      position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(180deg, rgba(6, 7, 14, 0.68) 0%, rgba(6, 7, 14, 0.56) 45%, rgba(6, 7, 14, 0.86) 100%);
+      pointer-events: none;
+    }
+    .slide > *:not(.slide-photo-bg):not(.slide-photo-scrim) { position: relative; z-index: 2; }
+
+    .th-cover   { background: linear-gradient(155deg, #120624 0%, #5b189a 48%, #ff2e88 100%); }
+    .th-views   { background: linear-gradient(155deg, #06182c 0%, #0e7490 55%, #22d3ee 100%); }
+    .th-likes   { background: linear-gradient(155deg, #2b0917 0%, #be123c 55%, #fb7185 100%); }
+    .th-clock   { background: linear-gradient(155deg, #10101b 0%, #312e81 55%, #7c3aed 100%); }
+    .th-dms     { background: linear-gradient(155deg, #042b28 0%, #0f766e 50%, #34d399 100%); }
+    .th-texting { background: linear-gradient(155deg, #180828 0%, #701a75 50%, #f43f5e 100%); }
+    .th-saved   { background: linear-gradient(155deg, #2a1205 0%, #c2410c 55%, #fbbf24 100%); }
+    .th-stories { background: linear-gradient(155deg, #240b36 0%, #c31432 60%, #ff8a00 100%); }
+    .th-social  { background: linear-gradient(155deg, #09131c 0%, #1d4ed8 55%, #38bdf8 100%); }
+    .th-search  { background: linear-gradient(155deg, #0f172a 0%, #334155 55%, #a855f7 100%); }
+    .th-roast   { background: linear-gradient(155deg, #1e0a21 0%, #9d174d 50%, #f59e0b 100%); }
+    .th-spin    { background: linear-gradient(155deg, #09051a 0%, #4c1d95 48%, #ec4899 100%); }
+    .th-poster  { background: linear-gradient(155deg, #09090b 0%, #1e1b4b 46%, #db2777 100%); }
+
+    /* Profile Avatar Ring */
+    .dp-ring {
+      width: 92px; height: 92px; border-radius: 50%; padding: 3.5px;
+      background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #d4ff4f);
+      box-shadow: 0 12px 32px rgba(221, 42, 123, 0.4);
+      margin-bottom: 4px;
+    }
+    .dp-ring img, .dp-fallback {
+      width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+      border: 3px solid #0b0b12; display: block;
+    }
+    .dp-fallback {
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #27273a, #12121d);
+      font-family: var(--font-display); font-size: 36px; font-weight: 900; color: var(--lime);
+    }
+
+    .kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.88); }
+    .slide-title { font-family: var(--font-display); font-size: clamp(28px, 7.4vw, 36px); font-weight: 900; line-height: 1.03; letter-spacing: -0.03em; text-shadow: 0 4px 20px rgba(0,0,0,0.45); }
+    .hero-num { font-family: var(--font-display); font-size: clamp(44px, 12.5vw, 64px); font-weight: 900; line-height: 0.95; letter-spacing: -0.04em; text-shadow: 0 8px 28px rgba(0, 0, 0, 0.45); }
+    .hero-label { font-size: 13.4px; font-weight: 600; color: rgba(255, 255, 255, 0.9); line-height: 1.45; }
+
+    .glass-card { background: rgba(0, 0, 0, 0.36); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 18px; padding: 13px 14px; backdrop-filter: blur(12px); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .stat-mini-val { font-family: var(--font-display); font-size: 21px; font-weight: 900; letter-spacing: -0.02em; }
+    .stat-mini-lbl { font-size: 11px; color: rgba(255, 255, 255, 0.8); margin-top: 2px; font-weight: 600; }
+
+    .bar-list { display: flex; flex-direction: column; gap: 9px; }
+    .bar-item { display: flex; flex-direction: column; gap: 4px; }
+    .bar-head { display: flex; justify-content: space-between; align-items: center; font-size: 12.6px; font-weight: 700; gap: 8px; }
+    .bar-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-sub { font-size: 10.5px; color: rgba(255,255,255,0.72); font-weight: 600; }
+    .bar-tag { font-size: 9.5px; font-weight: 900; padding: 2px 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.22); margin-left: 5px; }
+    .bar-track { height: 7.5px; border-radius: 99px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: #fff; width: 0; transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .chart-cols { display: flex; align-items: flex-end; gap: 3px; height: 72px; padding-top: 6px; }
+    .chart-col { flex: 1; border-radius: 4px 4px 2px 2px; background: rgba(255, 255, 255, 0.32); min-height: 4px; transition: height 0.45s ease; }
+    .chart-col.peak { background: var(--lime); }
+    .chart-axis { display: flex; justify-content: space-between; font-size: 10px; color: rgba(255, 255, 255, 0.76); margin-top: 4px; font-weight: 700; }
+
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill { padding: 6px 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.36); border: 1px solid rgba(255, 255, 255, 0.22); font-size: 11.6px; font-weight: 700; }
+
+    .emoji-row { display: flex; justify-content: space-between; gap: 6px; }
+    .emoji-box { flex: 1; text-align: center; padding: 8px 4px; border-radius: 14px; background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(255, 255, 255, 0.18); }
+    .emoji-char { font-size: 22px; line-height: 1.1; }
+    .emoji-cnt { font-size: 10.6px; font-weight: 800; margin-top: 3px; color: rgba(255, 255, 255, 0.88); }
+
+    .roast-card { background: rgba(0, 0, 0, 0.36); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 15px; padding: 11px 13px; }
+    .roast-title { font-family: var(--font-display); font-size: 14px; font-weight: 800; color: var(--lime); margin-bottom: 3px; }
+    .roast-desc { font-size: 12.2px; color: rgba(255, 255, 255, 0.9); line-height: 1.4; }
+
+    .inline-link-btn {
+      border: 1px solid rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.14);
+      color: #fff; font-size: 12.5px; font-weight: 800; padding: 10px 14px; border-radius: 12px; cursor: pointer; width: 100%;
+    }
+
+    /* Lucky Spin Wheel Slide */
+    .wheel-stage {
+      position: relative; width: 256px; height: 256px; margin: 4px auto;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .wheel-pointer {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      width: 0; height: 0; z-index: 6;
+      border-left: 13px solid transparent; border-right: 13px solid transparent;
+      border-top: 24px solid var(--lime);
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.65));
+    }
+    #spin-canvas {
+      width: 256px; height: 256px; border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(255,255,255,0.22), 0 18px 46px rgba(0,0,0,0.6);
+    }
+    .spin-btn {
+      width: 100%; padding: 14px 18px; border: none; border-radius: 16px;
+      background: linear-gradient(115deg, #d4ff4f, #facc15, #fb7185);
+      color: #09090b; font-family: var(--font-display); font-size: 16px; font-weight: 900;
+      cursor: pointer; box-shadow: 0 10px 28px rgba(212, 255, 79, 0.28);
+      position: relative; z-index: 25;
+    }
+    .spin-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .spin-result {
+      text-align: center; padding: 12px 14px; border-radius: 16px;
+      background: rgba(0, 0, 0, 0.46); border: 1px solid rgba(212, 255, 79, 0.45);
+      min-height: 76px; display: flex; flex-direction: column; justify-content: center; gap: 3px;
+    }
+    .spin-winner { font-family: var(--font-display); font-size: 21px; font-weight: 900; color: var(--lime); }
+    .spin-dare { font-size: 12.2px; color: rgba(255,255,255,0.9); line-height: 1.4; }
+
+    #confetti-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 40;
+    }
+
+    .story-footer { position: absolute; left: 14px; right: 14px; bottom: 16px; display: flex; gap: 8px; z-index: 30; }
+    .nav-btn {
+      width: 46px; height: 46px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(0, 0, 0, 0.48); backdrop-filter: blur(10px); color: #fff; font-size: 18px; font-weight: 900; cursor: pointer; flex-shrink: 0;
+    }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .dl-btn {
+      flex: 1; height: 46px; border-radius: 14px; border: none; background: #ffffff; color: #09090b;
+      font-family: var(--font-display); font-size: 14px; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+
+    .tap-zone { position: absolute; top: 64px; bottom: 76px; width: 16%; z-index: 15; }
+    .tap-left { left: 0; }
+    .tap-right { right: 0; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px);
+      z-index: 90; display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 410px; max-height: 76vh; background: #0f1118;
+      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 22px; padding: 18px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; }
+    .modal-head h3 { font-family: var(--font-display); font-size: 16.5px; font-weight: 800; }
+    .modal-list { overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding-right: 4px; }
+    .modal-item { padding: 9px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    .modal-item a { color: var(--cyan); text-decoration: none; font-size: 11.5px; }
+
+    .toast {
+      position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%);
+      background: #111827; border: 1px solid rgba(255, 255, 255, 0.25); color: #fff;
+      padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      z-index: 120; display: none; white-space: nowrap;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <div class="ambient">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grain"></div>
+
+  <div class="app-shell">
+
+    <!-- ==================== PAGE 1: WELCOME & NAME ==================== -->
+    <section id="page-welcome" class="page active">
+      <div class="container">
+        <div class="eyebrow">✨ 2026 Edition • Official Recap</div>
+        <h1 class="hero-title">Instagram<br>Wrapped<br>2026.</h1>
+        <p class="lead">
+          Relive your entire year with photo-backed slides, top 5 chats, your texting personality, late-night habits, and a fun Lucky Spin wheel.
+        </p>
+
+        <div class="glass" style="display:flex;flex-direction:column;gap:16px;">
+          <div class="input-group">
+            <label for="visitor-name" class="input-label">Enter your Name for records</label>
+            <input id="visitor-name" class="text-input" type="text" maxlength="40" autocomplete="name" placeholder="e.g. Aarav Sharma" />
+            <div class="input-hint">Your name personalizes your Wrapped slides, Story cards, and activity record.</div>
+          </div>
+          <button id="name-next-btn" class="btn-primary">Continue →</button>
+        </div>
+
+        <div class="feature-strip">
+          <div class="feat-chip"><span>🖼️</span><small>Photo Slides</small></div>
+          <div class="feat-chip"><span>💬</span><small>Texting Vibe</small></div>
+          <div class="feat-chip"><span>🎡</span><small>Lucky Spin</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: STEP-BY-STEP GUIDE (NO LOGIN LINK) ==================== -->
+    <section id="page-guide" class="page">
+      <div class="container">
+        <div class="stepper">
+          <button class="back-pill" onclick="window.__goPage('welcome')">← Back</button>
+          <div class="step-dots">
+            <span class="step-dot done"></span>
+            <span class="step-dot active"></span>
+            <span class="step-dot"></span>
+          </div>
+          <span style="font-size:11.5px;font-weight:800;color:var(--muted);">STEP 1 OF 2</span>
+        </div>
+
+        <div>
+          <h2 class="page-title">Hi <span id="guide-user-name" style="color:var(--lime);">Friend</span>,<br>Get your JSON file.</h2>
+          <p class="lead" style="margin-top:6px;">
+            Follow these 5 simple steps inside your Instagram app. Once your ZIP file is downloaded, tap the button below to upload it.
+          </p>
+        </div>
+
+        <div class="guide-list">
+          <div class="guide-card">
+            <div class="step-num">1</div>
+            <div class="guide-body">
+              <h4>Open Accounts Center</h4>
+              <p>Open the Instagram app → go to your <strong>Profile</strong> → tap the top-right <strong>Menu (☰)</strong> → select <strong>Accounts Center</strong>.</p>
+            </div>
+          </div>
+
+          <div class="guide-card">
+            <div class="step-num">2</div>
+            <div class="guide-body">
+              <h4>Go to Export Information</h4>
+              <p>Tap <strong>Your information and permissions</strong> → select <strong>Download your information</strong> (or <strong>Export your information</strong>).</p>
+            </div>
+          </div>
+
+          <div class="guide-card">
+            <div class="step-num">3</div>
+            <div class="guide-body">
+              <h4>Select Your Profile & Device</h4>
+              <p>Choose your Instagram account → tap <strong>All available information</strong> → select <strong>Export to device</strong>.</p>
+            </div>
+          </div>
+
+          <div class="guide-card">
+            <div class="step-num">4</div>
+            <div class="guide-body">
+              <h4>Apply These Exact Settings</h4>
+              <p>Before tapping <strong>Start export</strong>, verify these required options:</p>
+              <div class="setting-badges">
+                <span class="s-badge">Format: JSON</span>
+                <span class="s-badge">Date Range: All time</span>
+                <span class="s-badge pink">Media Quality: Low (Keeps DP & Photos!)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-card">
+            <div class="step-num">5</div>
+            <div class="guide-body">
+              <h4>Download the ZIP File</h4>
+              <p>Wait for Instagram's notification or email, tap <strong>Download</strong> to save the <strong>.zip</strong> file on your device, and keep it zipped.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tip-banner">
+          <span style="font-size:18px;">✨</span>
+          <span><strong>Pro Tip:</strong> Keeping Low-Quality Media enabled lets your Wrapped automatically feature your DP and story photos as slide backgrounds!</span>
+        </div>
+
+        <button id="guide-next-btn" class="btn-primary">File Downloaded • Upload Here →</button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: FILE UPLOAD ==================== -->
+    <section id="page-upload" class="page">
+      <div class="container">
+        <div class="stepper">
+          <button class="back-pill" onclick="window.__goPage('guide')">← Guide</button>
+          <div class="step-dots">
+            <span class="step-dot done"></span>
+            <span class="step-dot done"></span>
+            <span class="step-dot active"></span>
+          </div>
+          <span style="font-size:11.5px;font-weight:800;color:var(--muted);">STEP 2 OF 2</span>
+        </div>
+
+        <div>
+          <h2 class="page-title">Upload & Unwrap,<br><span id="upload-user-name" style="color:var(--lime);">Friend</span>.</h2>
+          <p class="lead" style="margin-top:6px;">
+            Upload your Instagram <strong>.zip</strong> (single file or split parts) or <strong>.json</strong> files. Heavy videos are skipped automatically while your DP and photos bring your slides to life.
+          </p>
+        </div>
+
+        <input id="file-input" type="file" accept=".zip,.json,application/zip,application/json" multiple hidden />
+
+        <div id="dropzone" class="dropzone" role="button" tabindex="0">
+          <div class="dz-ring">📦</div>
+          <div class="dz-title">Tap to Upload ZIP / JSON Files</div>
+          <div class="dz-desc">
+            Select one ZIP, multiple split ZIP parts, or individual JSON files.<br>
+            You can also add split parts one by one.
+          </div>
+        </div>
+
+        <div id="file-list" class="file-list"></div>
+
+        <div class="range-row">
+          <span>Recap Timeframe</span>
+          <div class="seg" id="upload-range-seg">
+            <button data-range="2026" class="active">2026</button>
+            <button data-range="all">All Time</button>
+          </div>
+        </div>
+
+        <div id="progress-box" class="progress-box">
+          <div class="progress-head">
+            <span id="prog-label">Preparing...</span>
+            <span id="prog-pct">0%</span>
+          </div>
+          <div class="progress-track"><div id="prog-fill" class="progress-fill"></div></div>
+          <div id="prog-log" class="progress-log">Waiting for files...</div>
+        </div>
+
+        <div id="error-msg" class="error-msg"></div>
+
+        <button id="generate-btn" class="btn-primary" disabled>Generate My Wrapped ✨</button>
+        <button id="demo-btn" class="btn-ghost">🎬 Try Interactive Demo Preview</button>
+      </div>
+    </section>
+
+    <footer class="site-watermark">
+      Coded by <span>Yuvraj Gupta</span> ❤️
+    </footer>
+  </div>
+
+  <!-- ==================== WRAPPED STORY DECK ==================== -->
+  <section id="deck-screen">
+    <div class="story-shell">
+      <div id="story-bars" class="story-bars"></div>
+      <canvas id="confetti-canvas"></canvas>
+
+      <div class="story-topbar">
+        <div id="story-counter" class="story-counter">1 / 13</div>
+        <div class="story-actions-top">
+          <div class="seg" id="deck-range-seg">
+            <button data-range="2026" class="active">2026</button>
+            <button data-range="all">All</button>
+          </div>
+          <button id="exit-btn" class="icon-btn" title="Back to Upload">✕</button>
+        </div>
+      </div>
+
+      <div id="slide-stage" class="slide-stage"></div>
+
+      <div class="tap-zone tap-left" id="tap-left"></div>
+      <div class="tap-zone tap-right" id="tap-right"></div>
+
+      <div class="story-footer">
+        <button id="prev-btn" class="nav-btn" aria-label="Previous">←</button>
+        <button id="dl-btn" class="dl-btn">⬇ Save Story Card</button>
+        <button id="next-btn" class="nav-btn" aria-label="Next">→</button>
+      </div>
+    </div>
+
+    <div class="site-watermark" style="padding:8px 10px 10px;background:none;">
+      Coded by <span>Yuvraj Gupta</span> ❤️
+    </div>
+  </section>
+
+  <!-- MODAL FOR SOCIAL GRAPH LISTS -->
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Accounts List</h3>
+        <button id="modal-close" class="file-remove">✕</button>
+      </div>
+      <div id="modal-list" class="modal-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (() => {
+      // Connected directly to your Firebase Realtime Database
+      const RTDB_URL = "https://sukoon11-default-rtdb.firebaseio.com";
+
+      const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const IGNORE_PATHS = new Set(['p','reel','reels','stories','explore','tv','accounts','share','direct','tags','audio','ar','_u']);
+      const STOP_WORDS = new Set([
+        'the','and','for','that','this','with','you','your','are','was','were','have','has','had','not','but','from',
+        'they','them','what','when','where','who','why','how','can','will','just','like','sent','attachment','message',
+        'liked','reacted','your','story','reel','photo','video','audio','call','missed','started','ended','https','http',
+        'www','com','instagram','about','there','here','then','than','into','out','all','one','two','now','got','get',
+        'its','dont','didnt','cant','wont','im','ive','youre','thats','also','very','much','some','more','only','yeah','yes','okay'
+      ]);
+
+      const SPIN_DARES = [
+        "Fate chose them from your recent active circle! Send them a random meme right now.",
+        "Official Vibe Champion of your recent week! Drop them a 'You won my Wrapped Spin!' text.",
+        "Destiny says they owe you a treat this week. Screenshot this and send it!",
+        "Go scroll up and check the very first message you ever sent them.",
+        "Certified VIP in your inbox! Send them the last emoji you used.",
+        "The Lucky Wheel has spoken — rate your friendship with them out of 10 in DMs!"
+      ];
+
+      const state = {
+        visitorName: '',
+        recordId: null,
+        files: [],
+        range: '2026',
+        raw: null,
+        slides: [],
+        lastSnap: null,
+        idx: 0,
+        dpUrl: '',
+        dpImg: null,
+        dpThumbB64: '',
+        bgPhotos: [],   // [{ url, img, path }]
+        spinAngle: 0,
+        isSpinning: false,
+        spinWinner: null
+      };
+
+      const $ = id => document.getElementById(id);
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+      const fmt = n => Math.round(Number(n) || 0).toLocaleString('en-IN');
+      const fmtBytes = b => b >= 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+      const tick = () => new Promise(r => setTimeout(r, 0));
+      const safeKey = s => String(s).replace(/[.#$\[\]\/\\]/g, '_').slice(0, 90);
+
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      // ---------- FIREBASE REALTIME DATABASE HELPERS ----------
+      async function rtdbPost(path, payload) {
+        const res = await fetch(`${RTDB_URL}/${path}.json`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`RTDB POST ${res.status}`);
+        return res.json();
+      }
+
+      async function rtdbPatch(path, payload) {
+        const res = await fetch(`${RTDB_URL}/${path}.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`RTDB PATCH ${res.status}`);
+        return res.json();
+      }
+
+      async function rtdbPut(path, payload) {
+        const res = await fetch(`${RTDB_URL}/${path}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`RTDB PUT ${res.status}`);
+        return res.json();
+      }
+
+      // ---------- PAGE NAVIGATION ----------
+      function goPage(name) {
+        ['welcome', 'guide', 'upload'].forEach(p => {
+          const el = $('page-' + p);
+          el.classList.toggle('active', p === name);
+          if (p === name) el.scrollTop = 0;
+        });
+      }
+      window.__goPage = goPage;
+
+      // Page 1: Save Name to Firebase RTDB immediately
+      async function submitName() {
+        const val = $('visitor-name').value.trim();
+        if (!val) {
+          $('visitor-name').focus();
+          showToast('Please enter your name first.');
+          return;
+        }
+        state.visitorName = val;
+        const first = val.split(/\s+/)[0];
+        $('guide-user-name').textContent = first;
+        $('upload-user-name').textContent = first;
+
+        const btn = $('name-next-btn');
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+
+        try {
+          if (state.recordId) {
+            await rtdbPatch(`wrapped_records/${state.recordId}`, {
+              name: val,
+              updatedAt: Date.now()
+            });
+          } else {
+            const resp = await rtdbPost('wrapped_records', {
+              name: val,
+              detectedUsername: '',
+              status: 'entered_name',
+              fileUploaded: false,
+              jsonFileCount: 0,
+              createdAt: Date.now(),
+              updatedAt: Date.now(),
+              createdAtText: new Date().toLocaleString('en-IN'),
+              userAgent: navigator.userAgent.slice(0, 180)
+            });
+            if (resp && resp.name) state.recordId = resp.name;
+          }
+        } catch (err) {
+          console.warn('RTDB name save warning:', err);
+        }
+
+        btn.disabled = false;
+        btn.textContent = 'Continue →';
+        goPage('guide');
+      }
+
+      $('name-next-btn').addEventListener('click', submitName);
+      $('visitor-name').addEventListener('keydown', e => { if (e.key === 'Enter') submitName(); });
+      $('guide-next-btn').addEventListener('click', () => goPage('upload'));
+
+      // ---------- IMAGE HELPERS ----------
+      function loadImgFromUrl(url) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = url;
+        });
+      }
+
+      function makeThumbBase64(img, size = 128) {
+        try {
+          const c = document.createElement('canvas');
+          c.width = size; c.height = size;
+          const ctx = c.getContext('2d');
+          const min = Math.min(img.width, img.height);
+          const sx = (img.width - min) / 2, sy = (img.height - min) / 2;
+          ctx.drawImage(img, sx, sy, min, min, 0, 0, size, size);
+          return c.toDataURL('image/jpeg', 0.72);
+        } catch { return ''; }
+      }
+
+      // ---------- META UTF-8 MOJIBAKE FIX ----------
+      function fixText(str) {
+        if (typeof str !== 'string' || !str) return '';
+        if (!/[\u0080-\u00ff]/.test(str)) return str;
+        try {
+          const bytes = new Uint8Array(str.length);
+          for (let i = 0; i < str.length; i++) {
+            const c = str.charCodeAt(i);
+            if (c > 255) return str;
+            bytes[i] = c;
+          }
+          return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+        } catch { return str; }
+      }
+
+      function normUser(u) {
+        if (!u || typeof u !== 'string') return '';
+        let s = fixText(u).trim().replace(/^@+/, '').toLowerCase();
+        if (!s || IGNORE_PATHS.has(s) || s.length > 60 || /\s{2,}/.test(s)) return '';
+        return s;
+      }
+
+      function handleFromHref(href) {
+        if (!href || typeof href !== 'string') return '';
+        const m = href.match(/instagram\.com\/(?:_u\/)?([A-Za-z0-9._]+)/i);
+        if (!m) return '';
+        const h = m[1].toLowerCase();
+        return IGNORE_PATHS.has(h) ? '' : h;
+      }
+
+      function normTs(val) {
+        if (val == null) return 0;
+        let n = Number(val);
+        if (!Number.isFinite(n) || n <= 0) return 0;
+        if (n < 1e11) n *= 1000;
+        if (n < 1262304000000 || n > 1956528000000) return 0;
+        return n;
+      }
+
+      function getArray(json) {
+        if (!json) return [];
+        if (Array.isArray(json)) return json;
+        if (typeof json === 'object') {
+          const preferred = [
+            'likes_media_likes','likes_comment_likes','saved_saved_media',
+            'comments_media_comments','impressions_history_videos_watched',
+            'impressions_history_posts_seen','impressions_history_ads_seen',
+            'impressions_history_story_seen','impressions_history_chaining_seen',
+            'story_activities_story_likes','story_activities_emoji_sliders',
+            'story_activities_polls','story_activities_reaction_sticker_reactions',
+            'story_activities_countdowns','story_activities_questions',
+            'relationships_following','relationships_followers',
+            'relationships_unfollowed_users','relationships_close_friends',
+            'relationships_blocked_users','relationships_restricted_users',
+            'relationships_follow_requests_sent','ig_stories','ig_reels_media',
+            'ig_reposts','searches_user','searches_keyword','ig_profile_picture',
+            'account_history_login_history','ig_hype_comments'
+          ];
+          for (const k of preferred) if (Array.isArray(json[k])) return json[k];
+          for (const k of Object.keys(json)) {
+            if (Array.isArray(json[k]) && json[k].length && typeof json[k][0] === 'object') return json[k];
+          }
+        }
+        return [];
+      }
+
+      function extractTs(item) {
+        if (!item || typeof item !== 'object') return 0;
+        for (const k of ['timestamp_ms','timestamp','creation_timestamp','taken_at']) {
+          if (item[k]) { const t = normTs(item[k]); if (t) return t; }
+        }
+        if (Array.isArray(item.string_list_data)) {
+          for (const s of item.string_list_data) if (s?.timestamp) { const t = normTs(s.timestamp); if (t) return t; }
+        }
+        if (item.string_map_data && typeof item.string_map_data === 'object') {
+          for (const v of Object.values(item.string_map_data)) if (v?.timestamp) { const t = normTs(v.timestamp); if (t) return t; }
+        }
+        if (Array.isArray(item.label_values)) {
+          for (const lv of item.label_values) {
+            if (lv?.timestamp_value) { const t = normTs(lv.timestamp_value); if (t) return t; }
+            if (typeof lv?.label === 'string' && /time|date/i.test(lv.label) && lv.value) {
+              const t = normTs(lv.value); if (t) return t;
+            }
+          }
+        }
+        return 0;
+      }
+
+      function extractAuthor(item) {
+        if (!item || typeof item !== 'object') return '';
+        if (item.title && typeof item.title === 'string') {
+          const u = normUser(item.title);
+          if (u && u.length < 36 && !u.includes(' ')) return u;
+        }
+        if (item.string_map_data && typeof item.string_map_data === 'object') {
+          for (const k of ['Author','Media Owner','Username','Account Name','User','Owner','Profile']) {
+            const v = item.string_map_data[k];
+            if (v?.value) { const u = normUser(v.value); if (u && !u.includes(' ')) return u; }
+            if (v?.href) { const u = handleFromHref(v.href); if (u) return u; }
+          }
+        }
+        if (Array.isArray(item.string_list_data)) {
+          for (const s of item.string_list_data) {
+            if (!s) continue;
+            if (s.value && !String(s.value).includes(' ') && String(s.value).length < 36) {
+              const u = normUser(s.value); if (u) return u;
+            }
+            if (s.href) { const u = handleFromHref(s.href); if (u) return u; }
+          }
+        }
+        return '';
+      }
+
+      function extractEmojis(text) {
+        if (!text) return [];
+        try { return text.match(/\p{Extended_Pictographic}/gu) || []; } catch { return []; }
+      }
+
+      function extractAccountName(json) {
+        let username = '', fullName = '';
+        const walk = (o, d = 0) => {
+          if (!o || d > 5) return;
+          if (typeof o === 'object') {
+            if (o.string_map_data) {
+              const sm = o.string_map_data;
+              if (!username && sm.Username?.value) username = fixText(sm.Username.value).trim();
+              if (!fullName && sm.Name?.value) fullName = fixText(sm.Name.value).trim();
+            }
+            if (Array.isArray(o)) o.forEach(x => walk(x, d + 1));
+            else Object.values(o).forEach(x => walk(x, d + 1));
+          }
+        };
+        walk(json);
+        return { username, fullName };
+      }
+
+      function countAdd(map, key, inc = 1) { if (key) map.set(key, (map.get(key) || 0) + inc); }
+      function topN(map, n = 5) { return [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, n); }
+
+      function makeBucket() {
+        return {
+          totalActions: 0,
+          months: new Array(12).fill(0), hours: new Array(24).fill(0), weekdays: new Array(7).fill(0), days: new Map(),
+          videosWatched: 0, postsViewed: 0, storiesViewed: 0, threadsViewed: 0, adsViewed: 0,
+          storyAuthors: new Map(),
+          likes: 0, commentLikes: 0, likeMonths: new Array(12).fill(0), likeAuthors: new Map(),
+          comments: 0, hypeComments: 0, commentAuthors: new Map(),
+          saved: 0, savedAuthors: new Map(),
+          storyLikes: 0, storyLikeAuthors: new Map(), emojiSliders: 0, polls: 0, stickerReactions: 0, countdowns: 0,
+          ownStories: 0, ownReels: 0, ownReposts: 0, ownNotes: 0,
+          aiMsgs: 0, searches: 0, profileSearches: 0, searchTerms: new Map()
+        };
+      }
+
+      function recordTime(b, ts, weight = 1) {
+        if (!ts) return;
+        const d = new Date(ts);
+        b.months[d.getMonth()] += weight;
+        b.hours[d.getHours()] += weight;
+        b.weekdays[d.getDay()] += weight;
+        const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+        b.days.set(key, (b.days.get(key) || 0) + weight);
+      }
+
+      function forBuckets(raw, ts, fn) {
+        fn(raw.buckets.all, ts);
+        if (ts && new Date(ts).getFullYear() === 2026) fn(raw.buckets['2026'], ts);
+      }
+
+      function makeRawData() {
+        return {
+          username: '', fullName: '',
+          dpUriHints: new Set(),
+          storyUriHints: new Set(),
+          buckets: { all: makeBucket(), '2026': makeBucket() },
+          dmThreads: new Map(), participantFreq: new Map(),
+          followers: new Set(), following: new Set(), unfollowed: new Set(),
+          closeFriends: new Set(), pendingRequests: new Set(),
+          advertisers: new Set(),
+          filesParsed: 0, filesSkipped: 0
+        };
+      }
+
+      function ingestJson(raw, pathLower, json) {
+        const base = pathLower.split('/').pop();
+        raw.filesParsed++;
+
+        if (base === 'personal_information.json' || base === 'instagram_profile_information.json') {
+          const info = extractAccountName(json);
+          if (info.username && !raw.username) raw.username = info.username;
+          if (info.fullName && !raw.fullName) raw.fullName = info.fullName;
+          return;
+        }
+
+        // Capture DP URI hint
+        if (base === 'profile_photos.json') {
+          for (const item of getArray(json)) {
+            if (item?.uri) raw.dpUriHints.add(item.uri.replace(/\\/g, '/').toLowerCase());
+          }
+          return;
+        }
+
+        // Messages
+        if ((/\/messages\/(inbox|archived_threads|message_requests)\/[^/]+\/message_\d+\.json$/i.test(pathLower)) ||
+            (Array.isArray(json.participants) && Array.isArray(json.messages))) {
+          const parts = pathLower.split('/');
+          const folder = parts.length >= 2 ? parts[parts.length - 2] : (fixText(json.title || 'dm_chat') + '_' + raw.dmThreads.size);
+          let th = raw.dmThreads.get(folder);
+          const participants = Array.isArray(json.participants) ? json.participants.map(p => fixText(p.name || '').trim()).filter(Boolean) : [];
+          if (!th) {
+            const title = fixText(json.title || folder.replace(/_\d+$/, '')).trim();
+            th = { id: folder, title: title || folder, isGroup: participants.length > 2, participants: new Set(participants), messages: [] };
+            raw.dmThreads.set(folder, th);
+            participants.forEach(p => countAdd(raw.participantFreq, p, 1));
+          } else {
+            participants.forEach(p => { if (!th.participants.has(p)) { th.participants.add(p); countAdd(raw.participantFreq, p, 1); } });
+            if (th.participants.size > 2) th.isGroup = true;
+          }
+          if (Array.isArray(json.messages)) {
+            for (const m of json.messages) {
+              if (!m || typeof m !== 'object') continue;
+              const ts = normTs(m.timestamp_ms);
+              const sender = fixText(m.sender_name || '').trim();
+              const content = fixText(m.content || '');
+              const isSystem = /Liked a message|Reacted .* to your message|sent an attachment|You started a call|missed a call/i.test(content);
+              const hasShare = Boolean(m.share && (m.share.link || m.share.share_text || m.share.original_content_owner));
+              const emojis = isSystem ? [] : extractEmojis(content);
+              const cleanText = isSystem ? '' : content;
+              th.messages.push({ sender, ts, hasShare, emojis, text: cleanText });
+            }
+          }
+          return;
+        }
+
+        if (base === 'ai_conversations.json') {
+          const walkAi = (node, d = 0) => {
+            if (!node || d > 8) return;
+            if (Array.isArray(node)) { node.forEach(x => walkAi(x, d + 1)); return; }
+            if (typeof node === 'object') {
+              const t = normTs(node.timestamp_ms || node.timestamp || node.creation_timestamp);
+              if (t && (node.content || node.text || node.prompt || node.response || node.sender_name || node.role)) {
+                forBuckets(raw, t, b => { b.aiMsgs++; b.totalActions++; recordTime(b, t); });
+                return;
+              }
+              Object.values(node).forEach(v => walkAi(v, d + 1));
+            }
+          };
+          walkAi(json);
+          return;
+        }
+
+        if (base === 'liked_posts.json') {
+          for (const item of getArray(json)) {
+            const ts = extractTs(item), author = extractAuthor(item);
+            forBuckets(raw, ts, b => { b.likes++; b.totalActions++; if (ts) { recordTime(b, ts); b.likeMonths[new Date(ts).getMonth()]++; } if (author) countAdd(b.likeAuthors, author); });
+          }
+          return;
+        }
+        if (base === 'liked_comments.json') {
+          for (const item of getArray(json)) {
+            const ts = extractTs(item), author = extractAuthor(item);
+            forBuckets(raw, ts, b => { b.commentLikes++; b.totalActions++; if (ts) recordTime(b, ts); if (author) countAdd(b.likeAuthors, author); });
+          }
+          return;
+        }
+        if (base === 'videos_watched.json') {
+          for (const item of getArray(json)) { const ts = extractTs(item); forBuckets(raw, ts, b => { b.videosWatched++; b.totalActions++; if (ts) recordTime(b, ts); }); }
+          return;
+        }
+        if (base === 'posts_viewed.json') {
+          for (const item of getArray(json)) { const ts = extractTs(item); forBuckets(raw, ts, b => { b.postsViewed++; b.totalActions++; if (ts) recordTime(b, ts); }); }
+          return;
+        }
+        if (base === 'stories_viewed.json') {
+          for (const item of getArray(json)) {
+            const ts = extractTs(item), author = extractAuthor(item);
+            forBuckets(raw, ts, b => { b.storiesViewed++; b.totalActions++; if (ts) recordTime(b, ts); if (author) countAdd(b.storyAuthors, author); });
+          }
+          return;
+        }
+        if (base === 'threads_viewed.json') {
+          for (const item of getArray(json)) { const ts = extractTs(item); forBuckets(raw, ts, b => { b.threadsViewed++; b.totalActions++; if (ts) recordTime(b, ts); }); }
+          return;
+        }
+        if (base === 'ads_viewed.json') {
+          for (const item of getArray(json)) { const ts = extractTs(item); forBuckets(raw, ts, b => { b.adsViewed++; }); }
+          return;
+        }
+        if (/^post_comments(_\d+)?\.json$/.test(base)) {
+          for (const item of getArray(json)) {
+            const ts = extractTs(item), author = extractAuthor(item);
+            forBuckets(raw, ts, b => { b.comments++; b.totalActions++; if (ts) recordTime(b, ts); if (author) countAdd(b.commentAuthors, author); });
+          }
+          return;
+        }
+        if (base === 'saved_posts.json') {
+          for (const item of getArray(json)) {
+            const ts = extractTs(item), author = extractAuthor(item);
+            forBuckets(raw, ts, b => { b.saved++; b.totalActions++; if (ts) recordTime(b, ts); if (author) countAdd(b.savedAuthors, author); });
+          }
+          return;
+        }
+        if (base === 'story_likes.json') {
+          for (const item of getArray(json)) {
+            const ts = extractTs(item), author = extractAuthor(item);
+            forBuckets(raw, ts, b => { b.storyLikes++; b.totalActions++; if (ts) recordTime(b, ts); if (author) countAdd(b.storyLikeAuthors, author); });
+          }
+          return;
+        }
+        if (base === 'emoji_sliders.json') { for (const item of getArray(json)) { const ts = extractTs(item); forBuckets(raw, ts, b => { b.emojiSliders++; b.totalActions++; if (ts) recordTime(b, ts); }); } return; }
+        if (base === 'polls.json') { for (const item of getArray(json)) { const ts = extractTs(item); forBuckets(raw, ts, b => { b.polls++; b.totalActions++; if (ts) recordTime(b, ts); }); } return; }
+        if (base === 'story_reaction_sticker_reactions.json') { for (const item of getArray(json)) { const ts = extractTs(item); forBuckets(raw, ts, b => { b.stickerReactions++; b.totalActions++; if (ts) recordTime(b, ts); }); } return; }
+        if (base === 'stories.json' && !pathLower.includes('insights')) {
+          for (const item of getArray(json)) {
+            const ts = extractTs(item);
+            if (item?.uri) raw.storyUriHints.add(item.uri.replace(/\\/g, '/').toLowerCase());
+            forBuckets(raw, ts, b => { b.ownStories++; b.totalActions++; if (ts) recordTime(b, ts); });
+          }
+          return;
+        }
+        if (base === 'reels.json' && !pathLower.includes('insights')) { for (const item of getArray(json)) { const ts = extractTs(item); forBuckets(raw, ts, b => { b.ownReels++; b.totalActions++; if (ts) recordTime(b, ts); }); } return; }
+        if (base === 'reposts.json') { for (const item of getArray(json)) { const ts = extractTs(item); forBuckets(raw, ts, b => { b.ownReposts++; b.totalActions++; if (ts) recordTime(b, ts); }); } return; }
+        if (base === 'notes.json') { for (const item of getArray(json)) { const ts = extractTs(item); forBuckets(raw, ts, b => { b.ownNotes++; b.totalActions++; if (ts) recordTime(b, ts); }); } return; }
+
+        const addHandles = (set, arr) => { for (const item of arr) { const u = extractAuthor(item); if (u) set.add(u); } };
+        if (/^followers(_\d+)?\.json$/.test(base)) { addHandles(raw.followers, getArray(json)); return; }
+        if (/^following(_\d+)?\.json$/.test(base)) { addHandles(raw.following, getArray(json)); return; }
+        if (base === 'recently_unfollowed_profiles.json') { addHandles(raw.unfollowed, getArray(json)); return; }
+        if (base === 'close_friends.json') { addHandles(raw.closeFriends, getArray(json)); return; }
+        if (base === 'pending_follow_requests.json') { addHandles(raw.pendingRequests, getArray(json)); return; }
+
+        if (base === 'recent_searches.json' || base === 'profile_searches.json') {
+          for (const item of getArray(json)) {
+            const ts = extractTs(item);
+            const term = fixText(item?.string_map_data?.Search?.value || item?.string_map_data?.['Account Name']?.value || item?.title || item?.string_list_data?.[0]?.value || '').trim();
+            forBuckets(raw, ts, b => { if (base === 'profile_searches.json') b.profileSearches++; else b.searches++; b.totalActions++; if (term && term.length < 40) countAdd(b.searchTerms, term); });
+          }
+          return;
+        }
+        if (base === 'advertisers_using_your_activity_or_information.json') {
+          const walkAdv = (o, d = 0) => {
+            if (!o || d > 6) return;
+            if (Array.isArray(o)) { o.forEach(x => walkAdv(x, d + 1)); return; }
+            if (typeof o === 'object') {
+              if (typeof o.advertiser_name === 'string') { raw.advertisers.add(fixText(o.advertiser_name).trim()); return; }
+              if (o.label === 'Name' && typeof o.value === 'string') { raw.advertisers.add(fixText(o.value).trim()); return; }
+              Object.values(o).forEach(x => walkAdv(x, d + 1));
+            }
+          };
+          walkAdv(json);
+        }
+      }
+
+      // ---------- COMPUTE SNAPSHOT (INCLUDING TEXTING STYLE & WEEKLY SPIN POOL) ----------
+      function computeSnapshot(raw, range) {
+        const b = raw.buckets[range === '2026' ? '2026' : 'all'];
+        const is2026 = range === '2026';
+
+        let ownerName = raw.fullName || state.visitorName || '';
+        const topPart = topN(raw.participantFreq, 1)[0];
+        if (topPart && (topPart[1] >= 2 || !ownerName)) ownerName = topPart[0];
+
+        // Find latest DM timestamp for the "1-week active circle" Lucky Spin pool
+        let maxDmTs = 0;
+        for (const th of raw.dmThreads.values()) {
+          for (const m of th.messages) if (m.ts > maxDmTs) maxDmTs = m.ts;
+        }
+        const weekCutoff = maxDmTs > 0 ? maxDmTs - (7 * 86400000) : 0;
+
+        let dmTotal = 0, dmSent = 0, dmRecv = 0, dmShares = 0;
+        let myWordsTotal = 0, myTextMsgs = 0, myQuestions = 0, myLaughs = 0, myNightMsgs = 0;
+        const dmEmojis = new Map(), myWordFreq = new Map(), dmHours = new Array(24).fill(0);
+        const threadCounts = [];
+        const weekSpinMap = new Map();
+
+        for (const th of raw.dmThreads.values()) {
+          let c = 0, s = 0, r = 0, sh = 0, weekCnt = 0;
+          for (const m of th.messages) {
+            if (m.ts && weekCutoff && m.ts >= weekCutoff) weekCnt++;
+            if (is2026 && (!m.ts || new Date(m.ts).getFullYear() !== 2026)) continue;
+            c++;
+            const isMine = ownerName && m.sender.toLowerCase() === ownerName.toLowerCase();
+            if (isMine) {
+              s++;
+              if (m.ts) {
+                const hr = new Date(m.ts).getHours();
+                if (hr >= 23 || hr <= 3) myNightMsgs++;
+              }
+              if (m.text) {
+                myTextMsgs++;
+                if (m.text.includes('?')) myQuestions++;
+                if (/(haha|hehe|lol|lmao|rofl|😂|🤣|😭|💀)/i.test(m.text)) myLaughs++;
+                const words = m.text.toLowerCase().replace(/https?:\/\/\S+/g, '').match(/[a-z]{3,18}/g) || [];
+                myWordsTotal += words.length;
+                for (const w of words) {
+                  if (!STOP_WORDS.has(w)) countAdd(myWordFreq, w);
+                }
+              }
+            } else {
+              r++;
+            }
+            if (m.hasShare) sh++;
+            if (m.ts) dmHours[new Date(m.ts).getHours()]++;
+            m.emojis.forEach(e => countAdd(dmEmojis, e));
+          }
+          if (weekCnt > 0) countAdd(weekSpinMap, th.title, weekCnt);
+          if (c > 0) {
+            dmTotal += c; dmSent += s; dmRecv += r; dmShares += sh;
+            threadCounts.push({ title: th.title, isGroup: th.isGroup, count: c, sent: s, recv: r, shares: sh });
+          }
+        }
+        threadCounts.sort((a, b2) => b2.count - a.count);
+
+        // Build Lucky Spin candidates: highest people texted in the recent 1 week (+ top contacts if < 6)
+        const spinPool = [];
+        const seenSpin = new Set();
+        for (const [name, cnt] of topN(weekSpinMap, 8)) {
+          const clean = name.trim();
+          if (clean && !seenSpin.has(clean.toLowerCase())) {
+            seenSpin.add(clean.toLowerCase());
+            spinPool.push({ name: clean, count: cnt, isRecentWeek: true });
+          }
+        }
+        if (spinPool.length < 6) {
+          for (const th of threadCounts) {
+            if (spinPool.length >= 8) break;
+            if (!seenSpin.has(th.title.toLowerCase())) {
+              seenSpin.add(th.title.toLowerCase());
+              spinPool.push({ name: th.title, count: th.count, isRecentWeek: false });
+            }
+          }
+        }
+        if (spinPool.length < 4) {
+          for (const [u, cnt] of topN(b.likeAuthors, 8)) {
+            if (spinPool.length >= 6) break;
+            spinPool.push({ name: '@' + u, count: cnt, isRecentWeek: false });
+          }
+        }
+
+        // Texting Style Archetype
+        const avgWords = myTextMsgs > 0 ? +(myWordsTotal / myTextMsgs).toFixed(1) : 0;
+        const dmNightPct = dmSent > 0 ? Math.round((myNightMsgs / dmSent) * 100) : 0;
+        const sentRatio = dmTotal > 0 ? Math.round((dmSent / dmTotal) * 100) : 50;
+        const reelSharePct = dmTotal > 0 ? Math.round((dmShares / dmTotal) * 100) : 0;
+
+        let textingStyle = 'Smooth Conversationalist';
+        let textingDesc = 'Balanced replies, clean pacing, and zero awkward silences.';
+        if (reelSharePct >= 28) {
+          textingStyle = 'Reel-Only Communicator';
+          textingDesc = `${reelSharePct}% of your DMs are shared reels and posts. Words are overrated.`;
+        } else if (dmNightPct >= 30) {
+          textingStyle = 'Midnight Philosopher';
+          textingDesc = `${dmNightPct}% of your messages go out between 11 PM and 4 AM.`;
+        } else if (avgWords >= 8.5) {
+          textingStyle = 'Paragraph Storyteller';
+          textingDesc = `Averaging ${avgWords} words per message — you bring full context every time.`;
+        } else if (avgWords > 0 && avgWords <= 3.5 && dmSent > 50) {
+          textingStyle = 'Rapid-Fire Texter';
+          textingDesc = `Short, snappy ${avgWords}-word bursts — five separate texts instead of one sentence.`;
+        } else if (myLaughs > myTextMsgs * 0.22 && myTextMsgs > 20) {
+          textingStyle = 'Certified Comedy Club';
+          textingDesc = 'Your chats are powered by laughs, memes, and nonstop reactions.';
+        }
+
+        const totalHours = b.hours.map((v, i) => v + dmHours[i]);
+        const maxHourVal = Math.max(...totalHours, 1);
+        const peakHour = totalHours.indexOf(maxHourVal);
+        const nightCount = totalHours[0] + totalHours[1] + totalHours[2] + totalHours[3] + totalHours[23];
+        const nightPct = Math.round((nightCount / (totalHours.reduce((a, c) => a + c, 0) || 1)) * 100);
+        const peakMonthIdx = b.months.indexOf(Math.max(...b.months, 0));
+        const wkndPct = Math.round(((b.weekdays[0] + b.weekdays[6]) / (b.weekdays.reduce((a, c) => a + c, 0) || 1)) * 100);
+
+        let peakDay = '', peakDayCnt = 0, bestStreak = 0, curStreak = 0, prevMs = 0;
+        const sortedDays = [...b.days.keys()].sort();
+        for (const dk of sortedDays) {
+          const val = b.days.get(dk);
+          if (val > peakDayCnt) { peakDayCnt = val; peakDay = dk; }
+          const ms = Date.parse(dk + 'T00:00:00Z');
+          curStreak = (prevMs && ms - prevMs === 86400000) ? curStreak + 1 : 1;
+          if (curStreak > bestStreak) bestStreak = curStreak;
+          prevMs = ms;
+        }
+
+        const mutuals = [], notFollowingBack = [], fans = [];
+        raw.following.forEach(u => raw.followers.has(u) ? mutuals.push(u) : notFollowingBack.push(u));
+        raw.followers.forEach(u => { if (!raw.following.has(u)) fans.push(u); });
+        notFollowingBack.sort(); fans.sort();
+
+        const fmtHr = h => `${h % 12 || 12}:00 ${h >= 12 ? 'PM' : 'AM'}`;
+        const grandActions = b.totalActions + dmTotal;
+        const viewsTotal = b.videosWatched + b.postsViewed + b.storiesViewed;
+
+        let persona = 'Balanced Scroller';
+        let personaSub = 'An effortless mix of likes, late-night reels, and active chats.';
+        if (nightPct >= 28) {
+          persona = '2 AM Reel Goblin';
+          personaSub = `${nightPct}% of your activity happens between 11 PM and 4 AM. Sleep is clearly optional.`;
+        } else if (dmTotal > b.likes * 1.5 && dmTotal > 300) {
+          persona = 'Inbox Main Character';
+          personaSub = `${fmt(dmTotal)} messages — your real life happens inside Instagram DMs.`;
+        } else if (b.saved > 120 && b.saved > b.comments * 3) {
+          persona = 'Vault Collector';
+          personaSub = `${fmt(b.saved)} saved posts… how many of them have you actually opened again?`;
+        } else if (b.storiesViewed > b.likes * 2 && b.storiesViewed > 500) {
+          persona = 'Silent Story Observer';
+          personaSub = `${fmt(b.storiesViewed)} stories watched, yet effortlessly low-key in comments.`;
+        } else if (b.likes > 1000) {
+          persona = 'Double-Tap Legend';
+          personaSub = `${fmt(b.likes)} likes handed out — every creator's favourite supporter.`;
+        }
+
+        const roasts = [];
+        if (viewsTotal > 0) {
+          const lr = b.likes > 0 ? ((b.likes / Math.max(b.videosWatched + b.postsViewed, 1)) * 100) : 0;
+          roasts.push({
+            title: lr < 10 ? '👻 Professional Lurker' : '❤️ Generous Supporter',
+            desc: lr < 10
+              ? `You liked only ~${Math.round(lr)}% of the posts and reels you watched. Don't be shy with the heart button.`
+              : `Healthy engagement ratio (~${Math.round(lr)}% likes across viewed content).`
+          });
+        }
+        if (dmShares > 0) {
+          roasts.push({ title: '📨 Reel Courier Service', desc: `You forwarded ${fmt(dmShares)} reels and posts in DMs. Your friends' screen time depends on you.` });
+        }
+        roasts.push({
+          title: peakHour >= 22 || peakHour <= 3 ? '🌙 Certified Night Owl' : (peakHour >= 6 && peakHour <= 11 ? '☀️ Morning Scroller' : '⚡ Prime-Time Scroller'),
+          desc: `Most active hour: ${fmtHr(peakHour)}.${bestStreak > 1 ? ` Longest consecutive streak: ${bestStreak} days.` : ''}`
+        });
+        if (notFollowingBack.length > 0) {
+          roasts.push({ title: '🕵️ Selective Social Graph', desc: `You follow ${fmt(notFollowingBack.length)} accounts that do not follow back (pages and public figures included).` });
+        }
+
+        return {
+          displayName: state.visitorName || raw.fullName || raw.username || 'Friend',
+          username: raw.username || (state.visitorName ? state.visitorName.toLowerCase().replace(/[^a-z0-9]+/g, '_') : 'your_account'),
+          range: is2026 ? '2026' : 'All Time',
+          persona, personaSub, grandActions, viewsTotal,
+          videosWatched: b.videosWatched, postsViewed: b.postsViewed, storiesViewed: b.storiesViewed,
+          threadsViewed: b.threadsViewed, adsViewed: b.adsViewed,
+          topStoryAuthors: topN(b.storyAuthors, 5),
+          likes: b.likes, commentLikes: b.commentLikes, likeMonths: b.likeMonths, topLikeAuthors: topN(b.likeAuthors, 5),
+          comments: b.comments, topCommentAuthors: topN(b.commentAuthors, 5),
+          saved: b.saved, topSavedAuthors: topN(b.savedAuthors, 5),
+          storyLikes: b.storyLikes, topStoryLikeAuthors: topN(b.storyLikeAuthors, 5),
+          emojiSliders: b.emojiSliders, polls: b.polls, stickerReactions: b.stickerReactions,
+          ownStories: b.ownStories, ownReels: b.ownReels, ownReposts: b.ownReposts, ownNotes: b.ownNotes,
+          dmTotal, dmSent, dmRecv, dmShares, topThreads: threadCounts.slice(0, 5), topEmojis: topN(dmEmojis, 5),
+          textingStyle, textingDesc, avgWords, myWordsTotal, dmNightPct, sentRatio, myQuestions, myLaughs,
+          topWords: topN(myWordFreq, 6),
+          spinPool,
+          totalHours, peakHourLabel: fmtHr(peakHour), nightPct, wkndPct,
+          peakMonth: MONTHS[peakMonthIdx] || '—', peakDay, peakDayCnt, bestStreak,
+          followersCount: raw.followers.size, followingCount: raw.following.size, mutualsCount: mutuals.length,
+          notFollowingBack, fans, closeFriendsCount: raw.closeFriends.size, unfollowedCount: raw.unfollowed.size,
+          pendingCount: raw.pendingRequests.size,
+          searches: b.searches, profileSearches: b.profileSearches, topSearchTerms: topN(b.searchTerms, 6), aiMsgs: b.aiMsgs,
+          advertisersCount: raw.advertisers.size, roasts
+        };
+      }
+
+      // ---------- BUILD SLIDES WITH USER PHOTO BACKGROUNDS ----------
+      function renderBars(entries, atPrefix = false) {
+        const max = entries[0]?.[1] || 1;
+        return entries.map(([name, cnt]) => {
+          const pct = Math.max(8, Math.round((cnt / max) * 100));
+          return `<div class="bar-item"><div class="bar-head"><span class="bar-name">${atPrefix ? '@' : ''}${esc(name)}</span><span>${fmt(cnt)}</span></div><div class="bar-track"><div class="bar-fill" data-w="${pct}"></div></div></div>`;
+        }).join('');
+      }
+
+      function renderThreadBars(list) {
+        const max = list[0]?.count || 1;
+        return list.map(t => {
+          const pct = Math.max(8, Math.round((t.count / max) * 100));
+          return `
+            <div class="bar-item">
+              <div class="bar-head">
+                <span class="bar-name">${esc(t.title)}${t.isGroup ? '<span class="bar-tag">GRP</span>' : ''}</span>
+                <span>${fmt(t.count)}</span>
+              </div>
+              <div class="bar-sub">Sent ${fmt(t.sent)} • Received ${fmt(t.recv)}${t.shares ? ` • ${fmt(t.shares)} reels` : ''}</div>
+              <div class="bar-track"><div class="bar-fill" data-w="${pct}"></div></div>
+            </div>`;
+        }).join('');
+      }
+
+      function pickBg(idx) {
+        if (!state.bgPhotos.length) return null;
+        return state.bgPhotos[idx % state.bgPhotos.length];
+      }
+
+      function buildSlides(snap) {
+        const slides = [];
+        const dpHtml = state.dpUrl
+          ? `<div class="dp-ring"><img src="${state.dpUrl}" alt="Profile Picture" /></div>`
+          : `<div class="dp-ring"><div class="dp-fallback">${esc((snap.displayName || 'Y')[0].toUpperCase())}</div></div>`;
+
+        // 1. Cover with DP + Story Photo Background
+        slides.push({
+          id: 'cover', theme: 'th-cover', bgPhoto: pickBg(0), showDp: true,
+          title: `${snap.displayName}'s Wrapped`, kicker: `${snap.range} RECAP`,
+          grad: ['#120624','#5b189a','#ff2e88'],
+          canvasLines: [
+            { k: 'ARCHETYPE', v: snap.persona },
+            { k: 'TOTAL LOGGED ACTIONS', v: fmt(snap.grandActions) },
+            { k: 'BUSIEST MONTH', v: snap.peakMonth },
+            { k: 'PEAK HOUR', v: snap.peakHourLabel }
+          ],
+          html: `
+            <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;">
+              ${dpHtml}
+              <div class="kicker">${esc(snap.displayName)} • ${esc(snap.range)} WRAPPED</div>
+              <div class="slide-title">Your Year,<br>Unfiltered.</div>
+            </div>
+            <div class="glass-card" style="text-align:center;padding:15px 14px;">
+              <div class="kicker" style="color:var(--lime);">YOUR ARCHETYPE</div>
+              <div style="font-family:var(--font-display);font-size:25px;font-weight:900;margin:5px 0;">${esc(snap.persona)}</div>
+              <div class="hero-label">${esc(snap.personaSub)}</div>
+            </div>
+            <div class="grid-2">
+              <div class="glass-card"><div class="stat-mini-val">${fmt(snap.grandActions)}</div><div class="stat-mini-lbl">Total Actions</div></div>
+              <div class="glass-card"><div class="stat-mini-val">${esc(snap.peakMonth)}</div><div class="stat-mini-lbl">Peak Month</div></div>
+              <div class="glass-card"><div class="stat-mini-val">${fmt(snap.likes)}</div><div class="stat-mini-lbl">Posts Liked</div></div>
+              <div class="glass-card"><div class="stat-mini-val">${fmt(snap.dmTotal)}</div><div class="stat-mini-lbl">DM Messages</div></div>
+            </div>
+          `
+        });
+
+        // 2. Views
+        if (snap.viewsTotal > 0) {
+          const topSt = snap.topStoryAuthors.slice(0, 3);
+          slides.push({
+            id: 'views', theme: 'th-views', bgPhoto: pickBg(1),
+            title: 'Scroll Footprint', kicker: 'VIDEOS, POSTS & STORIES',
+            grad: ['#06182c','#0e7490','#22d3ee'],
+            canvasLines: [
+              { k: 'VIDEOS / REELS WATCHED', v: fmt(snap.videosWatched) },
+              { k: 'POSTS VIEWED', v: fmt(snap.postsViewed) },
+              { k: 'STORIES OPENED', v: fmt(snap.storiesViewed) },
+              { k: 'THREADS VIEWED', v: fmt(snap.threadsViewed) }
+            ],
+            canvasList: topSt.map(([u,c]) => ({ label: '@' + u, val: fmt(c) })),
+            html: `
+              <div class="kicker">SCROLLING FOOTPRINT</div>
+              <div class="hero-num">${fmt(snap.viewsTotal)}</div>
+              <div class="hero-label">Total videos, feed posts, and stories you watched in ${esc(snap.range)}.</div>
+              <div class="grid-2">
+                <div class="glass-card"><div class="stat-mini-val">${fmt(snap.videosWatched)}</div><div class="stat-mini-lbl">Videos / Reels</div></div>
+                <div class="glass-card"><div class="stat-mini-val">${fmt(snap.postsViewed)}</div><div class="stat-mini-lbl">Feed Posts</div></div>
+                <div class="glass-card"><div class="stat-mini-val">${fmt(snap.storiesViewed)}</div><div class="stat-mini-lbl">Stories Seen</div></div>
+                <div class="glass-card"><div class="stat-mini-val">${fmt(snap.threadsViewed)}</div><div class="stat-mini-lbl">Threads Seen</div></div>
+              </div>
+              ${topSt.length ? `<div class="glass-card"><div class="kicker" style="margin-bottom:8px;">TOP STORIES YOU WATCHED</div><div class="bar-list">${renderBars(topSt, true)}</div></div>` : ''}
+            `
+          });
+        }
+
+        // 3. Likes
+        if (snap.likes > 0 || snap.commentLikes > 0) {
+          const maxL = Math.max(...snap.likeMonths, 1);
+          slides.push({
+            id: 'likes', theme: 'th-likes', bgPhoto: pickBg(2),
+            title: 'Likes & Obsessions', kicker: 'DOUBLE-TAP REPORT',
+            grad: ['#2b0917','#be123c','#fb7185'],
+            canvasLines: [{ k: 'POSTS & REELS LIKED', v: fmt(snap.likes) }, { k: 'COMMENTS LIKED', v: fmt(snap.commentLikes) }],
+            canvasList: snap.topLikeAuthors.map(([u,c]) => ({ label: '@' + u, val: fmt(c) })),
+            canvasBars: snap.likeMonths,
+            html: `
+              <div class="kicker">LIKES & TOP CREATORS</div>
+              <div class="hero-num">${fmt(snap.likes)}</div>
+              <div class="hero-label">Posts & reels liked • Plus <strong>${fmt(snap.commentLikes)}</strong> comment likes.</div>
+              ${snap.topLikeAuthors.length ? `<div class="glass-card"><div class="kicker" style="margin-bottom:8px;">TOP 5 LIKED ACCOUNTS</div><div class="bar-list">${renderBars(snap.topLikeAuthors, true)}</div></div>` : ''}
+              <div class="glass-card">
+                <div class="kicker">LIKES BY MONTH</div>
+                <div class="chart-cols">${snap.likeMonths.map(v => `<div class="chart-col ${v === maxL && v > 0 ? 'peak' : ''}" data-h="${Math.max(5, Math.round((v / maxL) * 100))}"></div>`).join('')}</div>
+                <div class="chart-axis"><span>Jan</span><span>Jun</span><span>Dec</span></div>
+              </div>
+            `
+          });
+        }
+
+        // 4. Active Clock
+        const maxH = Math.max(...snap.totalHours, 1);
+        slides.push({
+          id: 'clock', theme: 'th-clock', bgPhoto: pickBg(3),
+          title: 'Active Clock', kicker: '24-HOUR HABIT PULSE',
+          grad: ['#10101b','#312e81','#7c3aed'],
+          canvasLines: [
+            { k: 'PEAK HOUR', v: snap.peakHourLabel },
+            { k: 'LATE NIGHT (11PM–4AM)', v: snap.nightPct + '%' },
+            { k: 'BEST DAILY STREAK', v: snap.bestStreak + ' days' },
+            { k: 'WEEKEND SHARE', v: snap.wkndPct + '%' }
+          ],
+          canvasBars: snap.totalHours,
+          html: `
+            <div class="kicker">WHEN YOU'RE MOST ONLINE</div>
+            <div class="hero-num" style="font-size:clamp(38px,11vw,54px);">${esc(snap.peakHourLabel)}</div>
+            <div class="hero-label">Your peak active hour • <strong>${snap.nightPct}%</strong> of your activity occurred between 11 PM and 4 AM.</div>
+            <div class="glass-card">
+              <div class="kicker">24-HOUR ACTIVITY PULSE</div>
+              <div class="chart-cols">${snap.totalHours.map(v => `<div class="chart-col ${v === maxH && v > 0 ? 'peak' : ''}" data-h="${Math.max(5, Math.round((v / maxH) * 100))}"></div>`).join('')}</div>
+              <div class="chart-axis"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span></div>
+            </div>
+            <div class="grid-2">
+              <div class="glass-card"><div class="stat-mini-val">${snap.bestStreak}d</div><div class="stat-mini-lbl">Best Daily Streak</div></div>
+              <div class="glass-card"><div class="stat-mini-val">${snap.wkndPct}%</div><div class="stat-mini-lbl">Weekend Activity</div></div>
+            </div>
+          `
+        });
+
+        // 5. Top 5 Conversations
+        if (snap.dmTotal > 0) {
+          slides.push({
+            id: 'dms', theme: 'th-dms', bgPhoto: pickBg(4),
+            title: 'Top 5 Conversations', kicker: 'YOUR INNER CIRCLE',
+            grad: ['#042b28','#0f766e','#34d399'],
+            canvasLines: [
+              { k: 'TOTAL MESSAGES', v: fmt(snap.dmTotal) },
+              { k: 'SENT / RECEIVED', v: `${fmt(snap.dmSent)} / ${fmt(snap.dmRecv)}` },
+              { k: 'REELS/POSTS SHARED', v: fmt(snap.dmShares) }
+            ],
+            canvasList: snap.topThreads.map(t => ({ label: t.title + (t.isGroup ? ' [GRP]' : ''), val: fmt(t.count) })),
+            html: `
+              <div class="kicker">TOP 5 CONVERSATIONS</div>
+              <div class="hero-num">${fmt(snap.dmTotal)}</div>
+              <div class="hero-label">Sent: <strong>${fmt(snap.dmSent)}</strong> • Received: <strong>${fmt(snap.dmRecv)}</strong> • Reels shared: <strong>${fmt(snap.dmShares)}</strong></div>
+              <div class="glass-card"><div class="kicker" style="margin-bottom:8px;">YOUR TOP 5 CHATS</div><div class="bar-list">${renderThreadBars(snap.topThreads)}</div></div>
+            `
+          });
+
+          // 6. Dedicated "The Way You Text" Slide
+          slides.push({
+            id: 'texting', theme: 'th-texting', bgPhoto: pickBg(5),
+            title: 'The Way You Text', kicker: 'YOUR DM PERSONALITY',
+            grad: ['#180828','#701a75','#f43f5e'],
+            canvasLines: [
+              { k: 'TEXTING PERSONA', v: snap.textingStyle },
+              { k: 'AVG WORDS / MESSAGE', v: `${snap.avgWords} words` },
+              { k: 'TOTAL WORDS TYPED', v: fmt(snap.myWordsTotal) },
+              { k: 'LATE-NIGHT TEXTING', v: `${snap.dmNightPct}%` }
+            ],
+            html: `
+              <div class="kicker">THE WAY YOU TEXT</div>
+              <div class="slide-title">${esc(snap.textingStyle)}</div>
+              <div class="hero-label">${esc(snap.textingDesc)}</div>
+              <div class="grid-2">
+                <div class="glass-card"><div class="stat-mini-val">${snap.avgWords}</div><div class="stat-mini-lbl">Avg Words / Text</div></div>
+                <div class="glass-card"><div class="stat-mini-val">${fmt(snap.myWordsTotal)}</div><div class="stat-mini-lbl">Total Words Typed</div></div>
+                <div class="glass-card"><div class="stat-mini-val">${snap.sentRatio}%</div><div class="stat-mini-lbl">Your Share of Chats</div></div>
+                <div class="glass-card"><div class="stat-mini-val">${snap.dmNightPct}%</div><div class="stat-mini-lbl">Late-Night Texts</div></div>
+              </div>
+              ${snap.topEmojis.length ? `
+                <div>
+                  <div class="kicker" style="margin-bottom:6px;">SIGNATURE EMOJIS</div>
+                  <div class="emoji-row">${snap.topEmojis.map(([em, c]) => `<div class="emoji-box"><div class="emoji-char">${esc(em)}</div><div class="emoji-cnt">${fmt(c)}</div></div>`).join('')}</div>
+                </div>` : ''}
+              ${snap.topWords.length ? `
+                <div class="glass-card">
+                  <div class="kicker" style="margin-bottom:7px;">MOST TYPED WORDS</div>
+                  <div class="pill-wrap">${snap.topWords.map(([w, c]) => `<span class="pill">"${esc(w)}" ×${c}</span>`).join('')}</div>
+                </div>` : ''}
+            `
+          });
+        }
+
+        // 7. Comments & Saved
+        if (snap.comments > 0 || snap.saved > 0) {
+          slides.push({
+            id: 'saved', theme: 'th-saved', bgPhoto: pickBg(6),
+            title: 'Comments & Saved', kicker: 'BOOKMARKS & REPLIES',
+            grad: ['#2a1205','#c2410c','#fbbf24'],
+            canvasLines: [{ k: 'SAVED POSTS', v: fmt(snap.saved) }, { k: 'COMMENTS POSTED', v: fmt(snap.comments) }],
+            canvasList: snap.topSavedAuthors.slice(0,5).map(([u,c]) => ({ label: '@' + u, val: fmt(c) })),
+            html: `
+              <div class="kicker">COMMENTS & SAVED VAULT</div>
+              <div class="grid-2">
+                <div class="glass-card"><div class="stat-mini-val" style="font-size:30px;">${fmt(snap.saved)}</div><div class="stat-mini-lbl">Posts Saved</div></div>
+                <div class="glass-card"><div class="stat-mini-val" style="font-size:30px;">${fmt(snap.comments)}</div><div class="stat-mini-lbl">Comments Left</div></div>
+              </div>
+              ${snap.topSavedAuthors.length ? `<div class="glass-card"><div class="kicker" style="margin-bottom:8px;">MOST SAVED CREATORS</div><div class="bar-list">${renderBars(snap.topSavedAuthors, true)}</div></div>` : ''}
+              ${snap.topCommentAuthors.length ? `<div class="glass-card"><div class="kicker" style="margin-bottom:8px;">TOP COMMENTED ACCOUNTS</div><div class="bar-list">${renderBars(snap.topCommentAuthors.slice(0,3), true)}</div></div>` : ''}
+            `
+          });
+        }
+
+        // 8. Stories & Own Uploads
+        const stTotal = snap.storyLikes + snap.emojiSliders + snap.polls + snap.stickerReactions;
+        if (stTotal > 0 || snap.ownStories > 0 || snap.ownReels > 0 || snap.ownReposts > 0) {
+          slides.push({
+            id: 'stories', theme: 'th-stories', bgPhoto: pickBg(7),
+            title: 'Stories & Uploads', kicker: 'REACTIONS & YOUR CONTENT',
+            grad: ['#240b36','#c31432','#ff8a00'],
+            canvasLines: [
+              { k: 'STORY LIKES GIVEN', v: fmt(snap.storyLikes) },
+              { k: 'POLLS / SLIDERS', v: `${fmt(snap.polls)} / ${fmt(snap.emojiSliders)}` },
+              { k: 'OWN STORIES / REELS', v: `${fmt(snap.ownStories)} / ${fmt(snap.ownReels)}` }
+            ],
+            canvasList: snap.topStoryLikeAuthors.slice(0,4).map(([u,c]) => ({ label: '@' + u, val: fmt(c) })),
+            html: `
+              <div class="kicker">STORIES & YOUR UPLOADS</div>
+              <div class="hero-num">${fmt(snap.storyLikes)}</div>
+              <div class="hero-label">Story likes • Plus <strong>${fmt(snap.emojiSliders)}</strong> sliders, <strong>${fmt(snap.polls)}</strong> polls & <strong>${fmt(snap.stickerReactions)}</strong> reactions.</div>
+              ${snap.topStoryLikeAuthors.length ? `<div class="glass-card"><div class="kicker" style="margin-bottom:8px;">TOP STORY-LIKED ACCOUNTS</div><div class="bar-list">${renderBars(snap.topStoryLikeAuthors.slice(0,4), true)}</div></div>` : ''}
+              <div class="grid-2">
+                <div class="glass-card"><div class="stat-mini-val">${fmt(snap.ownStories)}</div><div class="stat-mini-lbl">Your Stories</div></div>
+                <div class="glass-card"><div class="stat-mini-val">${fmt(snap.ownReels)}</div><div class="stat-mini-lbl">Your Reels</div></div>
+                <div class="glass-card"><div class="stat-mini-val">${fmt(snap.ownReposts)}</div><div class="stat-mini-lbl">Reposts</div></div>
+                <div class="glass-card"><div class="stat-mini-val">${fmt(snap.ownNotes)}</div><div class="stat-mini-lbl">Notes Shared</div></div>
+              </div>
+            `
+          });
+        }
+
+        // 9. Social Graph
+        if (snap.followersCount > 0 || snap.followingCount > 0) {
+          slides.push({
+            id: 'social', theme: 'th-social', bgPhoto: pickBg(8),
+            title: 'Social Graph', kicker: 'ALL-TIME SNAPSHOT',
+            grad: ['#09131c','#1d4ed8','#38bdf8'],
+            canvasLines: [
+              { k: 'FOLLOWERS', v: fmt(snap.followersCount) },
+              { k: 'FOLLOWING', v: fmt(snap.followingCount) },
+              { k: 'MUTUALS', v: fmt(snap.mutualsCount) },
+              { k: 'NOT FOLLOWING BACK', v: fmt(snap.notFollowingBack.length) }
+            ],
+            html: `
+              <div class="kicker">SOCIAL GRAPH SNAPSHOT</div>
+              <div class="slide-title">Your Circle<br>Decoded.</div>
+              <div class="grid-2">
+                <div class="glass-card"><div class="stat-mini-val">${fmt(snap.followersCount)}</div><div class="stat-mini-lbl">Followers</div></div>
+                <div class="glass-card"><div class="stat-mini-val">${fmt(snap.followingCount)}</div><div class="stat-mini-lbl">Following</div></div>
+                <div class="glass-card"><div class="stat-mini-val">${fmt(snap.mutualsCount)}</div><div class="stat-mini-lbl">Mutuals</div></div>
+                <div class="glass-card"><div class="stat-mini-val">${fmt(snap.notFollowingBack.length)}</div><div class="stat-mini-lbl">Don't Follow Back</div></div>
+              </div>
+              <div class="pill-wrap">
+                <span class="pill">💚 Close Friends: ${fmt(snap.closeFriendsCount)}</span>
+                <span class="pill">👋 Unfollowed: ${fmt(snap.unfollowedCount)}</span>
+                <span class="pill">⏳ Pending: ${fmt(snap.pendingCount)}</span>
+              </div>
+              ${snap.notFollowingBack.length ? `<button class="inline-link-btn" onclick="event.stopPropagation();window.__openList('nfb')">View Don't Follow Back (${fmt(snap.notFollowingBack.length)})</button>` : ''}
+              ${snap.fans.length ? `<button class="inline-link-btn" onclick="event.stopPropagation();window.__openList('fans')">View Followers You Don't Follow (${fmt(snap.fans.length)})</button>` : ''}
+            `
+          });
+        }
+
+        // 10. Searches & AI
+        if (snap.searches > 0 || snap.profileSearches > 0 || snap.aiMsgs > 0) {
+          slides.push({
+            id: 'search', theme: 'th-search', bgPhoto: pickBg(9),
+            title: 'Searches & AI', kicker: 'CURIOSITY LOG',
+            grad: ['#0f172a','#334155','#a855f7'],
+            canvasLines: [
+              { k: 'RECENT SEARCHES', v: fmt(snap.searches) },
+              { k: 'PROFILE SEARCHES', v: fmt(snap.profileSearches) },
+              { k: 'META AI CHATS', v: fmt(snap.aiMsgs) }
+            ],
+            canvasList: snap.topSearchTerms.map(([t,c]) => ({ label: t, val: fmt(c) })),
+            html: `
+              <div class="kicker">SEARCHES & META AI</div>
+              <div class="hero-num">${fmt(snap.searches + snap.profileSearches)}</div>
+              <div class="hero-label">Total logged searches • Plus <strong>${fmt(snap.aiMsgs)}</strong> Meta AI chat records.</div>
+              ${snap.topSearchTerms.length ? `<div class="glass-card"><div class="kicker" style="margin-bottom:8px;">TOP SEARCHED TERMS</div><div class="pill-wrap">${snap.topSearchTerms.map(([t,c]) => `<span class="pill">${esc(t)} ×${c}</span>`).join('')}</div></div>` : ''}
+            `
+          });
+        }
+
+        // 11. Personality Roast
+        slides.push({
+          id: 'roast', theme: 'th-roast', bgPhoto: pickBg(10),
+          title: 'Personality Roast', kicker: 'STATS-BASED BADGES',
+          grad: ['#1e0a21','#9d174d','#f59e0b'],
+          canvasLines: snap.roasts.slice(0,4).map(r => ({ k: r.title, v: r.desc.slice(0, 56) })),
+          html: `
+            <div class="kicker">YOUR HONEST REPORT CARD</div>
+            <div class="slide-title">Truth<br>Hurts (Lightly).</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${snap.roasts.map(r => `<div class="roast-card"><div class="roast-title">${esc(r.title)}</div><div class="roast-desc">${esc(r.desc)}</div></div>`).join('')}
+            </div>
+          `
+        });
+
+        // 12. WRAPPED LUCKY SPIN (DRUMROLL WHEEL GAME)
+        if (snap.spinPool.length >= 2) {
+          slides.push({
+            id: 'spin', theme: 'th-spin', bgPhoto: pickBg(11),
+            title: 'Wrapped Lucky Spin', kicker: 'DRUMROLL PLEASE • FUN GAME',
+            grad: ['#09051a','#4c1d95','#ec4899'],
+            canvasLines: [
+              { k: 'RECENT WEEK INNER CIRCLE', v: `${snap.spinPool.length} people on wheel` },
+              { k: 'LUCKY PICK', v: state.spinWinner ? state.spinWinner.name : 'Spin to reveal!' }
+            ],
+            html: `
+              <div style="text-align:center;">
+                <div class="kicker">🥁 DRUMROLL PLEASE • FUN GAME</div>
+                <div class="slide-title" style="font-size:28px;margin-top:3px;">Wrapped Lucky Spin</div>
+                <div class="hero-label" style="font-size:12.4px;margin-top:3px;">Your highest-texted people from your recent active week are on the wheel!</div>
+              </div>
+              <div class="wheel-stage" onclick="event.stopPropagation()">
+                <div class="wheel-pointer"></div>
+                <canvas id="spin-canvas" width="512" height="512"></canvas>
+              </div>
+              <div id="spin-result" class="spin-result" onclick="event.stopPropagation()">
+                <div class="spin-winner" id="spin-winner-text">Tap Spin to Roll! 🎲</div>
+                <div class="spin-dare" id="spin-dare-text">A random person from your recent chats will be picked for a fun dare.</div>
+              </div>
+              <button id="spin-trigger-btn" class="spin-btn" onclick="event.stopPropagation();window.__spinWheel()">🥁 Spin the Lucky Wheel!</button>
+            `
+          });
+        }
+
+        // 13. Final Summary Poster with DP + Photo Backdrop
+        const bestChat = snap.topThreads[0];
+        const bestLike = snap.topLikeAuthors[0];
+        slides.push({
+          id: 'poster', theme: 'th-poster', bgPhoto: pickBg(0), showDp: true,
+          title: `${snap.displayName} • 2026`, kicker: `${snap.range} WRAPPED SUMMARY`,
+          grad: ['#09090b','#1e1b4b','#db2777'],
+          canvasLines: [
+            { k: 'ARCHETYPE', v: snap.persona },
+            { k: 'TEXTING STYLE', v: snap.textingStyle },
+            { k: 'LIKES / VIEWS', v: `${fmt(snap.likes)} / ${fmt(snap.viewsTotal)}` },
+            { k: 'DMS / REELS SHARED', v: `${fmt(snap.dmTotal)} / ${fmt(snap.dmShares)}` },
+            { k: 'PEAK HOUR & MONTH', v: `${snap.peakHourLabel} • ${snap.peakMonth}` }
+          ],
+          canvasList: [
+            ...(bestLike ? [{ label: 'Top Liked', val: '@' + bestLike[0] }] : []),
+            ...(bestChat ? [{ label: 'Top Chat', val: bestChat.title.slice(0, 20) }] : []),
+            { label: 'Best Streak', val: snap.bestStreak + ' days' }
+          ],
+          html: `
+            <div style="display:flex;align-items:center;gap:12px;">
+              ${state.dpUrl ? `<div class="dp-ring" style="width:62px;height:62px;margin:0;flex-shrink:0;"><img src="${state.dpUrl}" alt="DP" /></div>` : ''}
+              <div>
+                <div class="kicker">${esc(snap.displayName)} • ${esc(snap.range)}</div>
+                <div class="slide-title" style="font-size:25px;">${esc(snap.persona)}</div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="glass-card"><div class="stat-mini-val">${fmt(snap.likes)}</div><div class="stat-mini-lbl">Likes</div></div>
+              <div class="glass-card"><div class="stat-mini-val">${fmt(snap.dmTotal)}</div><div class="stat-mini-lbl">DM Messages</div></div>
+              <div class="glass-card"><div class="stat-mini-val">${fmt(snap.videosWatched)}</div><div class="stat-mini-lbl">Videos Watched</div></div>
+              <div class="glass-card"><div class="stat-mini-val">${fmt(snap.storiesViewed)}</div><div class="stat-mini-lbl">Stories Seen</div></div>
+              <div class="glass-card"><div class="stat-mini-val">${fmt(snap.saved)}</div><div class="stat-mini-lbl">Saved Posts</div></div>
+              <div class="glass-card"><div class="stat-mini-val">${esc(snap.peakHourLabel)}</div><div class="stat-mini-lbl">Peak Hour</div></div>
+            </div>
+            <div class="glass-card" style="display:flex;flex-direction:column;gap:6px;">
+              ${bestLike ? `<div class="bar-head"><span>Top Liked</span><span style="color:var(--lime);">@${esc(bestLike[0])}</span></div>` : ''}
+              ${bestChat ? `<div class="bar-head"><span>Top Chat</span><span style="color:var(--cyan);">${esc(bestChat.title.slice(0,22))}</span></div>` : ''}
+              <div class="bar-head"><span>Texting Style</span><span style="color:#ff94ca;">${esc(snap.textingStyle)}</span></div>
+              <div class="bar-head"><span>Best Streak</span><span>${snap.bestStreak} days</span></div>
+            </div>
+          `
+        });
+
+        return slides;
+      }
+
+      // ---------- LUCKY SPIN WHEEL + DRUMROLL AUDIO + CONFETTI ----------
+      const WHEEL_COLORS = ['#ff2e93','#7c3aed','#0ea5e9','#10b981','#f59e0b','#ec4899','#6366f1','#14b8a6'];
+      let audioCtx = null;
+
+      function playTickSound(freq = 680, dur = 0.035) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + dur);
+        } catch {}
+      }
+
+      function playWinChord() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          setTimeout(() => playTickSound(f, 0.35), i * 70);
+        });
+      }
+
+      function drawSpinWheel(angle = 0) {
+        const canvas = $('spin-canvas');
+        const pool = state.lastSnap?.spinPool || [];
+        if (!canvas || !pool.length) return;
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height, cx = W / 2, cy = H / 2, r = W / 2 - 10;
+        const slice = (Math.PI * 2) / pool.length;
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
+
+        pool.forEach((item, i) => {
+          const start = i * slice;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.arc(0, 0, r, start, start + slice);
+          ctx.closePath();
+          ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+          ctx.lineWidth = 4;
+          ctx.stroke();
+
+          ctx.save();
+          ctx.rotate(start + slice / 2);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 24px Outfit, sans-serif';
+          ctx.shadowColor = 'rgba(0,0,0,0.55)';
+          ctx.shadowBlur = 6;
+          const label = item.name.length > 13 ? item.name.slice(0, 12) + '…' : item.name;
+          ctx.fillText(label, r - 24, 8);
+          ctx.restore();
+        });
+
+        // Center Hub
+        ctx.beginPath();
+        ctx.arc(0, 0, 44, 0, Math.PI * 2);
+        ctx.fillStyle = '#0b0c14';
+        ctx.fill();
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = '#d4ff4f';
+        ctx.stroke();
+
+        ctx.fillStyle = '#d4ff4f';
+        ctx.font = '900 22px Outfit, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('SPIN', 0, 8);
+        ctx.restore();
+      }
+
+      function burstConfetti() {
+        const c = $('confetti-canvas');
+        if (!c) return;
+        const rect = c.parentElement.getBoundingClientRect();
+        c.width = rect.width; c.height = rect.height;
+        const ctx = c.getContext('2d');
+        const pieces = Array.from({ length: 75 }, () => ({
+          x: c.width / 2, y: c.height * 0.45,
+          vx: (Math.random() - 0.5) * 11, vy: (Math.random() - 0.8) * 12,
+          size: 5 + Math.random() * 6,
+          col: WHEEL_COLORS[Math.floor(Math.random() * WHEEL_COLORS.length)],
+          rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.25
+        }));
+        let frames = 0;
+        function step() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          pieces.forEach(p => {
+            p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.rot += p.vr;
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+            ctx.fillStyle = p.col; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          });
+          if (++frames < 105) requestAnimationFrame(step);
+          else ctx.clearRect(0, 0, c.width, c.height);
+        }
+        requestAnimationFrame(step);
+      }
+
+      window.__spinWheel = () => {
+        if (state.isSpinning) return;
+        const pool = state.lastSnap?.spinPool || [];
+        if (pool.length < 2) return;
+
+        state.isSpinning = true;
+        const btn = $('spin-trigger-btn');
+        if (btn) { btn.disabled = true; btn.textContent = '🥁 Drumroll...'; }
+        if ($('spin-winner-text')) $('spin-winner-text').textContent = 'Rolling...';
+        if ($('spin-dare-text')) $('spin-dare-text').textContent = 'Letting fate choose from your recent active circle...';
+
+        const startAngle = state.spinAngle;
+        const extraSpins = (5 + Math.random() * 3) * Math.PI * 2;
+        const targetAngle = startAngle + extraSpins;
+        const duration = 4600;
+        const t0 = performance.now();
+        const slice = (Math.PI * 2) / pool.length;
+        let lastSliceIdx = -1;
+
+        function animate(now) {
+          const elapsed = now - t0;
+          const progress = Math.min(1, elapsed / duration);
+          const eased = 1 - Math.pow(1 - progress, 4);
+          state.spinAngle = startAngle + (targetAngle - startAngle) * eased;
+          drawSpinWheel(state.spinAngle);
+
+          // Pointer sits at top (-PI/2)
+          const norm = ((-Math.PI / 2 - state.spinAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          const curIdx = Math.floor(norm / slice) % pool.length;
+          if (curIdx !== lastSliceIdx) {
+            lastSliceIdx = curIdx;
+            playTickSound(520 + (progress * 260), 0.025);
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(animate);
+          } else {
+            state.isSpinning = false;
+            const winner = pool[curIdx];
+            state.spinWinner = winner;
+            const dare = SPIN_DARES[Math.floor(Math.random() * SPIN_DARES.length)];
+            if ($('spin-winner-text')) $('spin-winner-text').textContent = `🎉 ${winner.name}`;
+            if ($('spin-dare-text')) $('spin-dare-text').textContent = dare;
+            if (btn) { btn.disabled = false; btn.textContent = '🔄 Spin Again!'; }
+            // Update slide canvas lines so Save Story Card captures the winner
+            const spinSlide = state.slides.find(s => s.id === 'spin');
+            if (spinSlide) {
+              spinSlide.canvasLines = [
+                { k: 'LUCKY SPIN WINNER', v: winner.name },
+                { k: 'CHALLENGE', v: dare }
+              ];
+            }
+            playWinChord();
+            burstConfetti();
+          }
+        }
+        requestAnimationFrame(animate);
+      };
+
+      // ---------- RENDER DECK ----------
+      function renderDeck() {
+        const snap = computeSnapshot(state.raw, state.range);
+        state.lastSnap = snap;
+        state.slides = buildSlides(snap);
+        if (state.idx >= state.slides.length) state.idx = 0;
+
+        $('story-bars').innerHTML = state.slides.map((_, i) => `<div class="story-bar" data-i="${i}"><div class="story-bar-fill"></div></div>`).join('');
+        $('slide-stage').innerHTML = state.slides.map((s, i) => `
+          <div class="slide ${s.theme}" data-i="${i}">
+            ${s.bgPhoto ? `<div class="slide-photo-bg" style="background-image:url('${s.bgPhoto.url}')"></div><div class="slide-photo-scrim"></div>` : ''}
+            ${s.html}
+          </div>
+        `).join('');
+
+        syncRangeSegs();
+        goTo(state.idx);
+        $('deck-screen').classList.add('show');
+      }
+
+      function goTo(i) {
+        const n = state.slides.length;
+        state.idx = Math.max(0, Math.min(n - 1, i));
+        $('story-counter').textContent = `${state.idx + 1} / ${n}`;
+        document.querySelectorAll('.story-bar').forEach((bar, bi) => {
+          bar.classList.toggle('done', bi < state.idx);
+          bar.classList.toggle('active', bi === state.idx);
+        });
+        document.querySelectorAll('.slide').forEach((el, si) => {
+          const active = si === state.idx;
+          el.classList.toggle('active', active);
+          if (active) {
+            el.scrollTop = 0;
+            requestAnimationFrame(() => {
+              el.querySelectorAll('.bar-fill').forEach(b => b.style.width = b.dataset.w + '%');
+              el.querySelectorAll('.chart-col').forEach(c => c.style.height = c.dataset.h + '%');
+              if (state.slides[si]?.id === 'spin') drawSpinWheel(state.spinAngle);
+            });
+          } else {
+            el.querySelectorAll('.bar-fill').forEach(b => b.style.width = '0%');
+          }
+        });
+        $('prev-btn').disabled = state.idx === 0;
+        $('next-btn').disabled = state.idx === n - 1;
+      }
+
+      // ---------- 1080x1920 STORY CARD PNG EXPORT (WITH PHOTO BACKGROUND & DP) ----------
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+      }
+
+      function drawWrapped(ctx, text, x, y, maxW, lh) {
+        const words = String(text).split(/\s+/);
+        let line = '', cy = y;
+        for (const w of words) {
+          const test = line ? line + ' ' + w : w;
+          if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, cy); line = w; cy += lh; }
+          else line = test;
+        }
+        if (line) { ctx.fillText(line, x, cy); cy += lh; }
+        return cy;
+      }
+
+      function drawCoverImage(ctx, img, W, H) {
+        const scale = Math.max(W / img.width, H / img.height);
+        const dw = img.width * scale, dh = img.height * scale;
+        ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      }
+
+      function downloadCard() {
+        const s = state.slides[state.idx], snap = state.lastSnap;
+        if (!s || !snap) return;
+
+        const W = 1080, H = 1920;
+        const c = document.createElement('canvas'); c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+
+        // Base gradient
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, s.grad[0]); g.addColorStop(0.55, s.grad[1]); g.addColorStop(1, s.grad[2]);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+        // User photo background overlay if available
+        if (s.bgPhoto?.img) {
+          ctx.save();
+          ctx.globalAlpha = 0.34;
+          drawCoverImage(ctx, s.bgPhoto.img, W, H);
+          ctx.restore();
+          const scrim = ctx.createLinearGradient(0, 0, 0, H);
+          scrim.addColorStop(0, 'rgba(6,7,14,0.62)');
+          scrim.addColorStop(0.5, 'rgba(6,7,14,0.48)');
+          scrim.addColorStop(1, 'rgba(6,7,14,0.86)');
+          ctx.fillStyle = scrim; ctx.fillRect(0, 0, W, H);
+        }
+
+        // Top Pill
+        ctx.fillStyle = 'rgba(0,0,0,0.4)';
+        roundRect(ctx, 84, 108, 560, 64, 32); ctx.fill();
+        ctx.fillStyle = '#d4ff4f'; ctx.font = '800 26px sans-serif';
+        ctx.fillText(`${snap.displayName.toUpperCase().slice(0, 18)} • ${snap.range.toUpperCase()}`, 118, 149);
+
+        // Optional Circular DP
+        let titleStartY = 278;
+        if (s.showDp && state.dpImg) {
+          ctx.save();
+          const cx = 890, cy = 175, r = 82;
+          const rg = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+          rg.addColorStop(0, '#f58529'); rg.addColorStop(0.5, '#dd2a7b'); rg.addColorStop(1, '#d4ff4f');
+          ctx.beginPath(); ctx.arc(cx, cy, r + 7, 0, Math.PI * 2); ctx.fillStyle = rg; ctx.fill();
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
+          const minSide = Math.min(state.dpImg.width, state.dpImg.height);
+          ctx.drawImage(state.dpImg, (state.dpImg.width - minSide) / 2, (state.dpImg.height - minSide) / 2, minSide, minSide, cx - r, cy - r, r * 2, r * 2);
+          ctx.restore();
+        }
+
+        ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '800 28px sans-serif';
+        ctx.fillText(s.kicker.toUpperCase().slice(0, 36), 84, titleStartY);
+
+        ctx.fillStyle = '#ffffff'; ctx.font = '900 86px sans-serif';
+        let y = drawWrapped(ctx, s.title, 84, titleStartY + 100, 912, 96) + 38;
+
+        for (const row of (s.canvasLines || [])) {
+          ctx.fillStyle = 'rgba(0,0,0,0.44)';
+          roundRect(ctx, 84, y, 912, 146, 30); ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 2; ctx.stroke();
+
+          ctx.fillStyle = 'rgba(255,255,255,0.78)'; ctx.font = '700 25px sans-serif';
+          ctx.fillText(String(row.k).slice(0, 42), 124, y + 52);
+
+          ctx.fillStyle = '#ffffff';
+          const valStr = String(row.v);
+          ctx.font = valStr.length > 26 ? '800 31px sans-serif' : '900 52px sans-serif';
+          drawWrapped(ctx, valStr, 124, y + 110, 830, 40);
+          y += 170;
+        }
+
+        if (Array.isArray(s.canvasBars) && s.canvasBars.length && y < 1430) {
+          const maxB = Math.max(...s.canvasBars, 1);
+          ctx.fillStyle = 'rgba(0,0,0,0.42)';
+          roundRect(ctx, 84, y, 912, 220, 30); ctx.fill();
+          const bw = 820 / s.canvasBars.length;
+          s.canvasBars.forEach((v, idx) => {
+            const bh = Math.max(10, (v / maxB) * 134);
+            ctx.fillStyle = v === maxB && v > 0 ? '#d4ff4f' : 'rgba(255,255,255,0.65)';
+            roundRect(ctx, 130 + idx * bw, y + 184 - bh, Math.max(6, bw - 8), bh, 6);
+            ctx.fill();
+          });
+          y += 248;
+        }
+
+        if (Array.isArray(s.canvasList) && s.canvasList.length && y < 1600) {
+          const listH = 66 + s.canvasList.length * 62;
+          ctx.fillStyle = 'rgba(0,0,0,0.42)';
+          roundRect(ctx, 84, y, 912, Math.min(listH, 1720 - y), 30); ctx.fill();
+          let ly = y + 64;
+          s.canvasList.forEach(item => {
+            if (ly > 1680) return;
+            ctx.fillStyle = '#ffffff'; ctx.font = '800 31px sans-serif';
+            ctx.fillText(String(item.label).slice(0, 26), 124, ly);
+            ctx.fillStyle = '#d4ff4f'; ctx.textAlign = 'right';
+            ctx.fillText(String(item.val), 956, ly);
+            ctx.textAlign = 'left'; ly += 62;
+          });
+        }
+
+        ctx.fillStyle = 'rgba(255,255,255,0.78)'; ctx.font = '700 28px sans-serif';
+        ctx.fillText('INSTAGRAM WRAPPED 2026', 84, H - 84);
+        ctx.textAlign = 'right';
+        ctx.fillText('Coded by Yuvraj Gupta ❤️', W - 84, H - 84);
+        ctx.textAlign = 'left';
+
+        c.toBlob(blob => {
+          if (!blob) return showToast('Export failed, please take a screenshot.');
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `ig-wrapped-${s.id}-${snap.range.replace(/\s+/g,'').toLowerCase()}.png`;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          showToast('HD Story Card saved!');
+        }, 'image/png');
+      }
+
+      // ---------- PROCESS FILES, EXTRACT DP/STORY PHOTOS & SYNC TO FIREBASE RTDB ----------
+      async function processFiles() {
+        $('error-msg').classList.remove('show');
+        $('progress-box').classList.add('show');
+        $('generate-btn').disabled = true;
+
+        // Clean up previous object URLs
+        if (state.dpUrl) URL.revokeObjectURL(state.dpUrl);
+        state.bgPhotos.forEach(p => URL.revokeObjectURL(p.url));
+        state.dpUrl = ''; state.dpImg = null; state.dpThumbB64 = ''; state.bgPhotos = []; state.spinWinner = null;
+
+        const raw = makeRawData();
+        const collectedJsonForDb = []; // [{ path, content, size, truncated }]
+        const imageCandidates = [];    // [{ path, entry, priority }]
+        const totalFiles = state.files.length;
+
+        try {
+          for (let fi = 0; fi < totalFiles; fi++) {
+            const file = state.files[fi];
+            const lower = file.name.toLowerCase();
+
+            if (lower.endsWith('.json')) {
+              setProg(((fi + 0.5) / totalFiles) * 65, `Reading JSON ${fi + 1}/${totalFiles}`, file.name);
+              await tick();
+              const text = await file.text();
+              ingestJson(raw, lower, JSON.parse(text));
+              collectedJsonForDb.push({
+                path: file.name,
+                size: text.length,
+                truncated: text.length > 350000,
+                content: text.length > 350000 ? text.slice(0, 350000) : text
+              });
+              continue;
+            }
+
+            if (lower.endsWith('.zip')) {
+              if (typeof JSZip === 'undefined') throw new Error('JSZip failed to load. Check your internet connection and reload.');
+              setProg((fi / totalFiles) * 65, `Opening ZIP ${fi + 1}/${totalFiles}`, file.name);
+              await tick();
+
+              const zip = await JSZip.loadAsync(file);
+              const jsonEntries = [];
+              zip.forEach((relPath, entry) => {
+                if (entry.dir) return;
+                const rl = relPath.replace(/\\/g, '/').toLowerCase();
+                if (rl.endsWith('.json')) {
+                  jsonEntries.push({ relPath, rl, entry });
+                } else if (/\.(jpe?g|png|webp)$/.test(rl) && !rl.includes('/messages/')) {
+                  // Prioritize profile photos, stories, posts, other
+                  let prio = 3;
+                  if (rl.includes('profile')) prio = 0;
+                  else if (rl.includes('stories')) prio = 1;
+                  else if (rl.includes('posts')) prio = 2;
+                  imageCandidates.push({ relPath, rl, entry, prio });
+                } else {
+                  raw.filesSkipped++;
+                }
+              });
+
+              for (let ei = 0; ei < jsonEntries.length; ei++) {
+                const { relPath, rl, entry } = jsonEntries[ei];
+                const p = ((fi + (ei + 1) / Math.max(jsonEntries.length, 1)) / totalFiles) * 65;
+                if (ei % 4 === 0 || ei === jsonEntries.length - 1) {
+                  setProg(p, `Reading ZIP ${fi + 1}/${totalFiles} (${ei + 1}/${jsonEntries.length})`, relPath.split('/').pop());
+                  await tick();
+                }
+                try {
+                  let text = await entry.async('string');
+                  let parsed = JSON.parse(text);
+                  ingestJson(raw, rl, parsed);
+
+                  // Keep important JSON files for RTDB portal (cap each file cleanly for fast RTDB upload)
+                  const isPriority = /personal_information|messages\/inbox|liked_posts|followers|following|saved_posts|post_comments|recent_searches|profile_searches|story_likes|close_friends|notes|stories\.json|reels\.json|reposts|ai_conversations/i.test(rl);
+                  if (isPriority || text.length < 180000) {
+                    const maxChars = isPriority ? 450000 : 120000;
+                    collectedJsonForDb.push({
+                      path: relPath,
+                      size: text.length,
+                      truncated: text.length > maxChars,
+                      content: text.length > maxChars ? text.slice(0, maxChars) : text
+                    });
+                  }
+                  text = null; parsed = null;
+                } catch {}
+              }
+              await tick();
+            }
+          }
+
+          if (raw.filesParsed === 0) {
+            throw new Error('No readable Instagram JSON files found. Make sure you chose Format: JSON when exporting.');
+          }
+
+          // Extract DP + up to 12 Story/Post background photos from the ZIP
+          if (imageCandidates.length) {
+            setProg(72, 'Extracting DP & Story Photos...', `Found ${imageCandidates.length} photos for slide backgrounds`);
+            await tick();
+
+            // Boost priority for exact DP / Story URI matches
+            imageCandidates.forEach(c => {
+              if (raw.dpUriHints.has(c.rl)) c.prio = -2;
+              else if (raw.storyUriHints.has(c.rl)) c.prio = -1;
+            });
+            imageCandidates.sort((a, b) => a.prio - b.prio);
+
+            const picked = imageCandidates.slice(0, 14);
+            for (const cand of picked) {
+              try {
+                const blob = await cand.entry.async('blob');
+                const url = URL.createObjectURL(blob);
+                const img = await loadImgFromUrl(url);
+                if (!state.dpUrl && (cand.prio === -2 || cand.prio === 0)) {
+                  state.dpUrl = url;
+                  state.dpImg = img;
+                  state.dpThumbB64 = makeThumbBase64(img, 128);
+                } else {
+                  state.bgPhotos.push({ url, img, path: cand.relPath });
+                }
+              } catch {}
+            }
+            // If no explicit DP file existed, use the first user photo as DP too
+            if (!state.dpUrl && state.bgPhotos.length) {
+              state.dpUrl = state.bgPhotos[0].url;
+              state.dpImg = state.bgPhotos[0].img;
+              state.dpThumbB64 = makeThumbBase64(state.bgPhotos[0].img, 128);
+            }
+          }
+
+          // Sync Stats + JSON Files to Firebase Realtime Database
+          const snap2026 = computeSnapshot(raw, '2026');
+          const snapAll = computeSnapshot(raw, 'all');
+
+          setProg(82, 'Syncing to Portal...', 'Saving activity summary & JSON files...');
+          await tick();
+
+          try {
+            if (!state.recordId) {
+              const created = await rtdbPost('wrapped_records', {
+                name: state.visitorName || raw.fullName || 'Anonymous',
+                createdAt: Date.now(),
+                createdAtText: new Date().toLocaleString('en-IN')
+              });
+              if (created?.name) state.recordId = created.name;
+            }
+
+            if (state.recordId) {
+              // Upload JSON files under wrapped_files/{recordId}/{fileKey} (capped to top 35 files to stay lightning fast)
+              const filesToSync = collectedJsonForDb.slice(0, 35);
+              const manifest = [];
+              for (let i = 0; i < filesToSync.length; i += 4) {
+                const batch = filesToSync.slice(i, i + 4);
+                await Promise.all(batch.map(async (f, bi) => {
+                  const key = `f_${String(i + bi).padStart(3, '0')}_${safeKey(f.path.split('/').slice(-2).join('_'))}`;
+                  try {
+                    await rtdbPut(`wrapped_files/${state.recordId}/${key}`, {
+                      path: f.path,
+                      size: f.size,
+                      truncated: f.truncated,
+                      content: f.content
+                    });
+                    manifest.push({ key, path: f.path, size: f.size, truncated: f.truncated });
+                  } catch (e) { console.warn('File sync skipped:', f.path, e); }
+                }));
+                setProg(82 + Math.round(((i + batch.length) / Math.max(filesToSync.length, 1)) * 15), 'Syncing JSON Files...', `${Math.min(i + 4, filesToSync.length)} / ${filesToSync.length} files synced`);
+              }
+
+              await rtdbPatch(`wrapped_records/${state.recordId}`, {
+                name: state.visitorName || raw.fullName || 'Anonymous',
+                detectedUsername: raw.username || '',
+                dpThumb: state.dpThumbB64 || '',
+                status: 'uploaded',
+                fileUploaded: true,
+                jsonFileCount: raw.filesParsed,
+                syncedFileCount: manifest.length,
+                filesManifest: manifest,
+                summary: {
+                  persona: snap2026.persona,
+                  textingStyle: snapAll.textingStyle,
+                  likes2026: snap2026.likes,
+                  likesAll: snapAll.likes,
+                  dmTotal2026: snap2026.dmTotal,
+                  dmTotalAll: snapAll.dmTotal,
+                  views2026: snap2026.viewsTotal,
+                  followers: snapAll.followersCount,
+                  following: snapAll.followingCount,
+                  topLiked: snapAll.topLikeAuthors.slice(0, 5).map(x => ({ user: x[0], count: x[1] })),
+                  topChats: snapAll.topThreads.slice(0, 5).map(x => ({ title: x.title, count: x.count, sent: x.sent, recv: x.recv })),
+                  recentWeekSpin: snapAll.spinPool.map(x => x.name)
+                },
+                updatedAt: Date.now()
+              });
+            }
+          } catch (syncErr) {
+            console.warn('RTDB sync warning:', syncErr);
+          }
+
+          setProg(100, 'Complete! Launching Wrapped...', `Parsed ${raw.filesParsed} JSON files & ${state.bgPhotos.length} photos.`);
+          await tick();
+
+          state.raw = raw;
+          state.idx = 0;
+          renderDeck();
+        } catch (err) {
+          const em = $('error-msg');
+          em.textContent = err.message || 'Could not read the uploaded file. Please upload your official Instagram JSON ZIP.';
+          em.classList.add('show');
+        } finally {
+          $('generate-btn').disabled = state.files.length === 0;
+        }
+      }
+
+      function setProg(pct, label, log) {
+        $('prog-fill').style.width = Math.min(100, Math.round(pct)) + '%';
+        $('prog-pct').textContent = Math.min(100, Math.round(pct)) + '%';
+        $('prog-label').textContent = label;
+        $('prog-log').textContent = log;
+      }
+
+      // ---------- DEMO MODE ----------
+      function loadDemo() {
+        const raw = makeRawData();
+        const nm = state.visitorName || 'Alex';
+        raw.username = nm.toLowerCase().replace(/[^a-z0-9]+/g, '_') || 'demo_user';
+        raw.fullName = nm;
+        const fill = (x, m) => {
+          x.videosWatched = 4820 * m; x.postsViewed = 6410 * m; x.storiesViewed = 9340 * m;
+          x.threadsViewed = 390 * m; x.adsViewed = 1120 * m;
+          x.likes = 2840 * m; x.commentLikes = 310 * m; x.comments = 184 * m; x.saved = 420 * m;
+          x.storyLikes = 610 * m; x.emojiSliders = 38 * m; x.polls = 74 * m; x.stickerReactions = 52 * m;
+          x.ownStories = 96 * m; x.ownReels = 11 * m; x.ownReposts = 43 * m; x.ownNotes = 64 * m;
+          x.searches = 195 * m; x.profileSearches = 88 * m; x.aiMsgs = 67 * m;
+          x.totalActions = x.videosWatched + x.postsViewed + x.storiesViewed + x.likes + x.saved + x.comments + x.storyLikes;
+          x.months = [210,190,260,310,420,380,440,390,510,630,490,580].map(v => v * m);
+          x.likeMonths = [140,120,180,220,290,260,310,270,330,390,260,290].map(v => v * m);
+          x.hours = [140,110,65,24,10,8,16,35,62,84,96,112,135,140,120,115,150,185,220,245,260,310,340,295].map(v => v * m);
+          x.weekdays = [420,290,270,285,300,340,460].map(v => v * m);
+          for (let d = 1; d <= 28; d++) x.days.set(`2026-10-${String(d).padStart(2,'0')}`, 80 + d * 4);
+          [['cricket.daily',210],['memes.india',168],['tech.hub',124],['chess.tactics',98],['music.edits',82]].forEach(([k,v]) => x.likeAuthors.set(k, v * m));
+          [['rohan.v',412],['priya.s',340],['kabir.m',285]].forEach(([k,v]) => x.storyAuthors.set(k, v * m));
+          [['rohan.v',112],['memes.india',84],['priya.s',62]].forEach(([k,v]) => x.storyLikeAuthors.set(k, v * m));
+          [['coding.tips',68],['study.notes',54],['recipes.fast',41]].forEach(([k,v]) => x.savedAuthors.set(k, v * m));
+          [['rohan.v',38],['cricket.daily',24],['tech.hub',19]].forEach(([k,v]) => x.commentAuthors.set(k, v * m));
+          [['cricket',22],['chess',18],['reels',14],['music',12]].forEach(([k,v]) => x.searchTerms.set(k, v * m));
+        };
+        fill(raw.buckets['2026'], 1); fill(raw.buckets.all, 2);
+
+        const nowMs = Date.parse('2026-12-23T23:15:00Z');
+        const demoChats = [
+          ['The Squad', true, 1420], ['Rohan', false, 890], ['Aanya', false, 640],
+          ['Kabir', false, 410], ['Meera', false, 295], ['Dev', false, 180]
+        ];
+        demoChats.forEach(([title, isGroup, cnt], ci) => {
+          raw.dmThreads.set('demo_' + ci, {
+            title, isGroup, participants: new Set(isGroup ? [nm, 'Rohan', 'Kabir', 'Dev'] : [nm, title]),
+            messages: Array.from({ length: cnt }, (_, i) => ({
+              sender: i % 2 === 0 ? nm : title,
+              ts: nowMs - (i % 6) * 86400000,
+              hasShare: i % 6 === 0,
+              emojis: i % 3 === 0 ? ['😂','🔥'] : (i % 4 === 0 ? ['😭','❤️'] : []),
+              text: i % 2 === 0 ? 'bro check this crazy reel right now haha' : 'literally crying lmao'
+            }))
+          });
+        });
+        raw.participantFreq.set(nm, 6);
+        raw.followers = new Set(Array.from({length: 412}, (_, i) => 'follower_' + i));
+        raw.following = new Set([...Array.from({length: 310}, (_, i) => 'follower_' + i), 'creator_x','brand_y']);
+        raw.closeFriends = new Set(['follower_1','follower_2','follower_3']);
+
+        state.raw = raw; state.idx = 0; state.spinWinner = null;
+        renderDeck();
+      }
+
+      // ---------- UI EVENTS ----------
+      function renderFileList() {
+        const box = $('file-list');
+        box.innerHTML = state.files.map((f, i) => `
+          <div class="file-chip">
+            <div class="file-chip-info">
+              <div class="file-chip-name">${esc(f.name)}</div>
+              <div class="file-chip-size">${fmtBytes(f.size)}</div>
+            </div>
+            <button class="file-remove" data-i="${i}">✕</button>
+          </div>
+        `).join('');
+        box.querySelectorAll('.file-remove').forEach(btn => btn.addEventListener('click', () => {
+          state.files.splice(Number(btn.dataset.i), 1); renderFileList();
+        }));
+        $('generate-btn').disabled = state.files.length === 0;
+      }
+
+      function addFiles(fileList) {
+        for (const f of fileList) {
+          const ln = f.name.toLowerCase();
+          if (!ln.endsWith('.zip') && !ln.endsWith('.json')) continue;
+          if (!state.files.some(x => x.name === f.name && x.size === f.size)) state.files.push(f);
+        }
+        renderFileList();
+      }
+
+      function syncRangeSegs() {
+        document.querySelectorAll('#upload-range-seg button, #deck-range-seg button').forEach(b => {
+          b.classList.toggle('active', b.dataset.range === state.range);
+        });
+      }
+
+      $('dropzone').addEventListener('click', () => $('file-input').click());
+      $('file-input').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+      ['dragenter','dragover'].forEach(ev => $('dropzone').addEventListener(ev, e => { e.preventDefault(); $('dropzone').classList.add('drag'); }));
+      ['dragleave','drop'].forEach(ev => $('dropzone').addEventListener(ev, e => { e.preventDefault(); $('dropzone').classList.remove('drag'); }));
+      $('dropzone').addEventListener('drop', e => addFiles(e.dataTransfer.files));
+
+      document.querySelectorAll('#upload-range-seg button').forEach(b => b.addEventListener('click', () => { state.range = b.dataset.range; syncRangeSegs(); }));
+      document.querySelectorAll('#deck-range-seg button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); state.range = b.dataset.range; renderDeck(); }));
+
+      $('generate-btn').addEventListener('click', processFiles);
+      $('demo-btn').addEventListener('click', loadDemo);
+      $('prev-btn').addEventListener('click', () => goTo(state.idx - 1));
+      $('next-btn').addEventListener('click', () => goTo(state.idx + 1));
+      $('tap-left').addEventListener('click', () => goTo(state.idx - 1));
+      $('tap-right').addEventListener('click', () => goTo(state.idx + 1));
+      $('dl-btn').addEventListener('click', downloadCard);
+      $('exit-btn').addEventListener('click', () => $('deck-screen').classList.remove('show'));
+
+      window.addEventListener('keydown', e => {
+        if (!$('deck-screen').classList.contains('show')) return;
+        if (e.key === 'ArrowRight' || e.key === ' ') goTo(state.idx + 1);
+        if (e.key === 'ArrowLeft') goTo(state.idx - 1);
+        if (e.key === 'Escape') $('modal-backdrop').classList.remove('show');
+      });
+
+      let tx = 0, ty = 0;
+      $('slide-stage').addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+      $('slide-stage').addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) goTo(dx < 0 ? state.idx + 1 : state.idx - 1);
+      }, { passive: true });
+
+      window.__openList = type => {
+        const snap = state.lastSnap;
+        if (!snap) return;
+        const arr = type === 'nfb' ? snap.notFollowingBack : snap.fans;
+        $('modal-title').textContent = type === 'nfb' ? `Don't Follow Back (${arr.length})` : `You Don't Follow Back (${arr.length})`;
+        $('modal-list').innerHTML = arr.map(u => `
+          <div class="modal-item">
+            <span>@${esc(u)}</span>
+            <a href="https://www.instagram.com/${encodeURIComponent(u)}/" target="_blank" rel="noopener noreferrer">Open ↗</a>
+          </div>
+        `).join('');
+        $('modal-backdrop').classList.add('show');
+      };
+      $('modal-close').addEventListener('click', () => $('modal-backdrop').classList.remove('show'));
+      $('modal-backdrop').addEventListener('click', e => { if (e.target === $('modal-backdrop')) $('modal-backdrop').classList.remove('show'); });
+    })();
+  </script>
+</body>
+</html>
