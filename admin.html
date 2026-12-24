@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wrapped Control Portal — Yuvraj Gupta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05060c; --card: rgba(255,255,255,0.055); --border: rgba(255,255,255,0.13);
+      --text: #f8fafc; --muted: rgba(248,250,252,0.66); --lime: #d4ff4f; --cyan: #22d3ee; --pink: #ff2e93;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; min-height: 100vh; padding: 24px 16px 60px; }
+    .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+
+    .lock-screen {
+      position: fixed; inset: 0; background: #05060b; z-index: 100;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lock-card {
+      width: 100%; max-width: 380px; padding: 26px; border-radius: 22px;
+      background: var(--card); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 14px;
+    }
+    .lock-card h2 { font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 900; }
+
+    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .top h1 { font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 900; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 800;
+      padding: 6px 12px; border-radius: 999px; background: rgba(212,255,79,0.12); color: var(--lime); border: 1px solid rgba(212,255,79,0.3);
+    }
+
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
+    .stat-box b { font-family: 'Outfit', sans-serif; font-size: 28px; display: block; color: var(--lime); }
+    .stat-box span { font-size: 12px; color: var(--muted); font-weight: 700; }
+
+    .search-input {
+      width: 100%; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05); color: #fff; font-size: 14px; outline: none;
+    }
+    .search-input:focus { border-color: var(--lime); }
+
+    .records { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .rec-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .rec-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .rec-user { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .rec-dp {
+      width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+      border: 2px solid var(--lime); background: #141625;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Outfit', sans-serif; font-weight: 900; color: var(--lime);
+    }
+    .rec-name { font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rec-handle { font-size: 12.5px; color: var(--cyan); font-weight: 700; text-decoration: none; }
+    .badge {
+      font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 999px; text-transform: uppercase;
+      background: rgba(255,255,255,0.1); color: var(--muted); flex-shrink: 0;
+    }
+    .badge.ok { background: rgba(212,255,79,0.16); color: var(--lime); }
+
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; color: var(--muted); }
+    .meta-grid strong { color: #fff; }
+    .chats-mini { font-size: 11.8px; color: var(--muted); background: rgba(0,0,0,0.28); border-radius: 12px; padding: 9px 11px; line-height: 1.5; }
+    .chats-mini b { color: #fff; }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+    .btn {
+      flex: 1; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.08); color: #fff; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; text-align: center; text-decoration: none;
+    }
+    .btn.primary { background: var(--lime); color: #09090b; border: none; }
+    .btn.danger { background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.4); color: #fca5a5; flex: 0; }
+
+    /* Inspector Modal */
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.84); backdrop-filter: blur(8px);
+      z-index: 90; display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal.show { display: flex; }
+    .inspector {
+      width: 100%; max-width: 1000px; height: 85vh; background: #0d0f17;
+      border: 1px solid var(--border); border-radius: 22px; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .insp-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .insp-body { flex: 1; display: grid; grid-template-columns: 280px 1fr; overflow: hidden; }
+    @media (max-width: 720px) { .insp-body { grid-template-columns: 1fr; grid-template-rows: 210px 1fr; } }
+    .file-sidebar { border-right: 1px solid var(--border); overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .f-item {
+      text-align: left; border: none; background: transparent; color: var(--muted);
+      padding: 8px 10px; border-radius: 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .f-item:hover, .f-item.active { background: rgba(212,255,79,0.15); color: var(--lime); }
+    .json-viewer {
+      overflow: auto; padding: 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; line-height: 1.5; color: #e2e8f0; white-space: pre-wrap; word-break: break-word;
+    }
+    footer { text-align: center; margin-top: 28px; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- Passcode Gate -->
+  <div id="lock-screen" class="lock-screen">
+    <div class="lock-card">
+      <h2>Wrapped Control Portal</h2>
+      <p style="font-size:13px;color:var(--muted);">Enter your passcode to view visitor names, activity, and uploaded JSON files.</p>
+      <input id="pin-input" class="search-input" type="password" placeholder="Enter passcode" />
+      <button id="unlock-btn" class="btn primary" style="padding:13px;">Unlock Portal</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Wrapped Control Console</h1>
+        <p style="font-size:13px;color:var(--muted);">Connected to sukoon11 Firebase Realtime Database</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="live-pill">● Live Sync</span>
+        <button id="refresh-btn" class="btn" style="flex:0;padding:10px 16px;">↻ Refresh</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box"><b id="st-total">0</b><span>Total Visitors</span></div>
+      <div class="stat-box"><b id="st-uploaded">0</b><span>JSON Uploaded</span></div>
+      <div class="stat-box"><b id="st-pending">0</b><span>Name Entered Only</span></div>
+    </div>
+
+    <input id="search-box" class="search-input" type="text" placeholder="Search by visitor name or detected Instagram handle..." />
+
+    <div id="records-grid" class="records">
+      <div style="color:var(--muted);font-size:14px;">Loading records from Firebase...</div>
+    </div>
+
+    <footer>Coded by Yuvraj Gupta ❤️</footer>
+  </div>
+
+  <!-- JSON Inspector Modal -->
+  <div id="insp-modal" class="modal">
+    <div class="inspector">
+      <div class="insp-head">
+        <strong id="insp-title">Uploaded JSON Files</strong>
+        <div style="display:flex;gap:8px;">
+          <button id="dl-json-btn" class="btn primary" style="flex:0;padding:7px 14px;display:none;">⬇ Download Current JSON</button>
+          <button id="insp-close" class="btn" style="flex:0;padding:7px 13px;">✕ Close</button>
+        </div>
+      </div>
+      <div class="insp-body">
+        <div id="file-sidebar" class="file-sidebar"></div>
+        <pre id="json-viewer" class="json-viewer">Select a JSON file on the left to inspect its contents.</pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const RTDB_URL = "https://sukoon11-default-rtdb.firebaseio.com";
+      const ADMIN_PASSCODE = "yuvraj2026";
+
+      const $ = id => document.getElementById(id);
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+      const fmt = n => Math.round(Number(n) || 0).toLocaleString('en-IN');
+
+      let records = [];
+      let activeFileContent = '';
+      let activeFileName = 'export.json';
+
+      function unlock() {
+        if ($('pin-input').value === ADMIN_PASSCODE) {
+          $('lock-screen').style.display = 'none';
+          fetchRecords();
+          setInterval(fetchRecords, 10000);
+        } else {
+          alert('Incorrect passcode.');
+        }
+      }
+      $('unlock-btn').addEventListener('click', unlock);
+      $('pin-input').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
+
+      async function fetchRecords() {
+        try {
+          const res = await fetch(`${RTDB_URL}/wrapped_records.json`);
+          if (!res.ok) throw new Error(`HTTP ${res.status} — Check your RTDB Rules allow read/write.`);
+          const data = await res.json();
+          records = data
+            ? Object.entries(data).map(([id, val]) => ({ id, ...val })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+            : [];
+          renderRecords();
+        } catch (err) {
+          $('records-grid').innerHTML = `<div style="color:#fca5a5;">Could not load Firebase RTDB: ${esc(err.message)}</div>`;
+        }
+      }
+
+      function renderRecords() {
+        const q = $('search-box').value.trim().toLowerCase();
+        const filtered = records.filter(r =>
+          (r.name || '').toLowerCase().includes(q) || (r.detectedUsername || '').toLowerCase().includes(q)
+        );
+
+        const upCnt = records.filter(r => r.fileUploaded).length;
+        $('st-total').textContent = records.length;
+        $('st-uploaded').textContent = upCnt;
+        $('st-pending').textContent = records.length - upCnt;
+
+        if (!filtered.length) {
+          $('records-grid').innerHTML = `<div style="color:var(--muted);font-size:14px;">No visitor records found yet.</div>`;
+          return;
+        }
+
+        $('records-grid').innerHTML = filtered.map(r => {
+          const dt = r.createdAtText || (r.createdAt ? new Date(r.createdAt).toLocaleString('en-IN') : 'Just now');
+          const sum = r.summary || {};
+          const topChats = Array.isArray(sum.topChats) ? sum.topChats.map(c => `${c.title} (${fmt(c.count)})`).join(', ') : '';
+          const avatarHtml = r.dpThumb
+            ? `<img class="rec-dp" src="${esc(r.dpThumb)}" alt="DP" />`
+            : `<div class="rec-dp">${esc((r.name || '?')[0].toUpperCase())}</div>`;
+
+          return `
+            <div class="rec-card">
+              <div class="rec-head">
+                <div class="rec-user">
+                  ${avatarHtml}
+                  <div style="min-width:0;">
+                    <div class="rec-name">${esc(r.name || 'Unnamed Visitor')}</div>
+                    ${r.detectedUsername
+                      ? `<a class="rec-handle" href="https://www.instagram.com/${encodeURIComponent(r.detectedUsername)}/" target="_blank" rel="noopener noreferrer">@${esc(r.detectedUsername)} ↗</a>`
+                      : `<span style="font-size:12px;color:var(--muted);">No Instagram file yet</span>`}
+                  </div>
+                </div>
+                <span class="badge ${r.fileUploaded ? 'ok' : ''}">${r.fileUploaded ? 'JSON Ready' : 'Name Only'}</span>
+              </div>
+
+              <div style="font-size:11.5px;color:var(--muted);">${esc(dt)}</div>
+
+              ${r.fileUploaded ? `
+                <div class="meta-grid">
+                  <div>Likes (All): <strong>${fmt(sum.likesAll)}</strong></div>
+                  <div>DMs (All): <strong>${fmt(sum.dmTotalAll)}</strong></div>
+                  <div>Followers: <strong>${fmt(sum.followers)}</strong></div>
+                  <div>JSON Synced: <strong>${fmt(r.syncedFileCount || r.jsonFileCount)}</strong></div>
+                </div>
+                ${topChats ? `<div class="chats-mini"><b>Top Chats:</b> ${esc(topChats)}</div>` : ''}
+              ` : ''}
+
+              <div class="btn-row">
+                ${r.fileUploaded ? `<button class="btn primary" onclick="window.__inspect('${esc(r.id)}')">View JSON Files</button>` : ''}
+                <button class="btn danger" title="Delete Record" onclick="window.__deleteRec('${esc(r.id)}')">🗑</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      window.__inspect = async recId => {
+        const rec = records.find(r => r.id === recId);
+        if (!rec) return;
+
+        const manifest = Array.isArray(rec.filesManifest) ? rec.filesManifest : [];
+        $('insp-title').textContent = `${rec.name}${rec.detectedUsername ? ' (@' + rec.detectedUsername + ')' : ''} — ${manifest.length} JSON Files`;
+        $('dl-json-btn').style.display = 'none';
+        $('json-viewer').textContent = manifest.length ? 'Select a file on the left to load it from Firebase...' : 'No JSON files synced for this record.';
+        $('file-sidebar').innerHTML = manifest.map((f, idx) => `
+          <button class="f-item" data-key="${esc(f.key)}" data-path="${esc(f.path)}" title="${esc(f.path)}">
+            ${esc(f.path.split('/').slice(-2).join('/'))}
+          </button>
+        `).join('');
+
+        $('insp-modal').classList.add('show');
+
+        const openFile = async btn => {
+          document.querySelectorAll('.f-item').forEach(el => el.classList.remove('active'));
+          btn.classList.add('active');
+          const key = btn.dataset.key;
+          const path = btn.dataset.path;
+          $('json-viewer').textContent = `Fetching ${path} from Firebase...`;
+          $('dl-json-btn').style.display = 'none';
+
+          try {
+            const res = await fetch(`${RTDB_URL}/wrapped_files/${encodeURIComponent(recId)}/${encodeURIComponent(key)}.json`);
+            const fileObj = await res.json();
+            const rawText = fileObj?.content || '';
+            activeFileName = path.split('/').pop() || 'file.json';
+            try {
+              activeFileContent = JSON.stringify(JSON.parse(rawText), null, 2);
+            } catch {
+              activeFileContent = rawText;
+            }
+            $('json-viewer').textContent = activeFileContent + (fileObj?.truncated ? '\n\n--- Preview truncated to fit Realtime Database size limits ---' : '');
+            $('dl-json-btn').style.display = 'inline-block';
+          } catch (err) {
+            $('json-viewer').textContent = 'Error loading file: ' + err.message;
+          }
+        };
+
+        const items = $('file-sidebar').querySelectorAll('.f-item');
+        items.forEach(btn => btn.addEventListener('click', () => openFile(btn)));
+        if (items.length) openFile(items[0]);
+      };
+
+      $('dl-json-btn').addEventListener('click', () => {
+        if (!activeFileContent) return;
+        const blob = new Blob([activeFileContent], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = activeFileName;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+      });
+
+      window.__deleteRec = async recId => {
+        if (!confirm('Delete this visitor record and its synced JSON files?')) return;
+        try {
+          await fetch(`${RTDB_URL}/wrapped_records/${encodeURIComponent(recId)}.json`, { method: 'DELETE' });
+          await fetch(`${RTDB_URL}/wrapped_files/${encodeURIComponent(recId)}.json`, { method: 'DELETE' });
+          fetchRecords();
+        } catch (err) {
+          alert('Delete failed: ' + err.message);
+        }
+      };
+
+      $('search-box').addEventListener('input', renderRecords);
+      $('refresh-btn').addEventListener('click', fetchRecords);
+      $('insp-close').addEventListener('click', () => $('insp-modal').classList.remove('show'));
+    })();
+  </script>
+</body>
+</html>
